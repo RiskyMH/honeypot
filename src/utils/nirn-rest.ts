@@ -45,8 +45,11 @@ function normalizeBackoff(
  * changes needed. Request building (auth headers, query, reason, files, …),
  * `cdn`, and `setToken` are all inherited; only the transport is overridden to
  * point at the proxy. Ratelimit queueing is nirn-proxy's job — this class does
- * none of that — but retryable failures (network errors, 429s, 5xx, proxy 408s)
- * are retried per the `retries` / `retryBackoff` options.
+ * none of that — but transient failures (network errors, 429s, 5xx, proxy 408s)
+ * are retried per the `retries` / `retryBackoff` options. A per-request
+ * `rejectOnRateLimit: true` only skips retries for 429s (i.e. don't wait out a
+ * rate limit); network and server errors are still retried, as in upstream
+ * `REST`. It also sets `x-reject-on-ratelimit` for the proxy replacing nirn.
  *
  * Error semantics match `@discordjs/rest` so existing
  * `instanceof DiscordAPIError` checks keep working.
@@ -71,10 +74,13 @@ export class NirnRest extends REST {
     override async queueRequest(request: InternalRequest): Promise<ResponseLike> {
         // `resolveRequest` is TS-private upstream but a normal method at runtime
         const { resolveRequest } = this as unknown as {
-            resolveRequest(req: InternalRequest): Promise<{ url: string; fetchOptions: never }>;
+            resolveRequest(req: InternalRequest): Promise<{ fetchOptions: RequestInit; url: string }>;
         };
+        if (request.rejectOnRateLimit === true) { // official nirn doesn't read this header, but our fork will
+            (request.headers ??= {})["x-reject-on-ratelimit"] = "true";
+        }
         const { url, fetchOptions } = await resolveRequest.call(this, request);
-        const method = (fetchOptions as { method?: string }).method ?? request.method;
+        const method = fetchOptions.method ?? request.method;
 
         let attempt = 0;
         for (; ;) {
@@ -107,6 +113,7 @@ export class NirnRest extends REST {
                 (res.status === 429 || (res.status >= 500 && res.status < 600) || res.status === 408) &&
                 attempt < this.options.retries &&
                 request.signal?.aborted !== true &&
+                !(request.rejectOnRateLimit === true && res.status === 429) &&
                 // if POST /webhooks/<id>/<token> errord and we have enforce_nonce in body, then dont retry.
                 !(request.method === "POST" && request.fullRoute.startsWith("/webhooks/") && request.body && typeof request.body === "object" && "enforce_nonce" in request.body)
             ) {

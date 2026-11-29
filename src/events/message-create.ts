@@ -273,7 +273,7 @@ function emojiReactAcknowledgement(api: API | API2, channelId: string, messageId
         channelId,
         messageId,
         `honeypot:${CUSTOM_EMOJI_ID}`,
-        { signal: AbortSignal.timeout(1000) }
+        { signal: AbortSignal.timeout(1000), rejectOnRateLimit: true }
     ).catch(() => null);
 }
 
@@ -308,7 +308,7 @@ async function maybeForwardMessage(api: API | API2, guildId: string, channelId: 
         },
         nonce: Bun.hash(`${messageId}:forward`).toString(16),
         enforce_nonce: true,
-    }, { signal: preActionAbort }).catch(err => {
+    }, { signal: preActionAbort, rejectOnRateLimit: true }).catch(err => {
         const discordApiError = err instanceof DiscordAPIError ? err : null;
         if (discordApiError && discordApiError.code === RESTJSONErrorCodes.CannotReferenceAMessageWithoutPermissionToReadMessageHistory) {
             api.channels.createMessage(config.log_channel_id!, {
@@ -334,7 +334,7 @@ function maybeTimeoutMember(api: API | API2, guildId: string, userId: string, co
     if (!config.experiments.includes("timeout-first")) return;
     return api.guilds.editMember(guildId, userId,
         { communication_disabled_until: new Date(Date.now() + 3_600_000).toISOString() },
-        { reason: `Triggered honeypot -> timeout for 1hr before ${config.action}`, signal: preActionAbort }
+        { reason: `Triggered honeypot -> timeout for 1hr before ${config.action}`, signal: preActionAbort, rejectOnRateLimit: true }
     ).then(() => Bun.sleep(50))
         .catch(err => {
             if (err instanceof DiscordAPIError && (err.code === RESTJSONErrorCodes.MissingPermissions)) {
@@ -383,7 +383,7 @@ async function maybeDmMember(
 
         let dmChannel = redis && await getDmChannelCache(userId, redis);
         if (!dmChannel) {
-            ({ id: dmChannel } = await api.users.createDM(userId, { signal: preActionAbort }));
+            ({ id: dmChannel } = await api.users.createDM(userId, { signal: preActionAbort, rejectOnRateLimit: true }));
             if (redis) setDmChannelCache(userId, dmChannel, redis);
         }
         const reinviteCode = config.experiments.includes("reinvite") && await db.getReinvite(guildId);
@@ -402,7 +402,7 @@ async function maybeDmMember(
             nonce: Bun.hash(`${messageId || Date.now()}:dm`).toString(16),
             enforce_nonce: true,
             ...dmContent
-        }, { signal: preActionAbort });
+        }, { signal: preActionAbort, rejectOnRateLimit: true });
     } catch (err) {
         if (`${err}` === "AbortError: The operation was aborted." || `${err}` === "Error: Request aborted manually") {
             console.log(styleText("dim", `Failed to send DM to user: ${err}`));

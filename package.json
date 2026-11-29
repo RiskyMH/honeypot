@@ -26,18 +26,18 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@discordjs/core": "3.0.0-dev.1794830522-2b3dbd432",
-    "@discordjs/rest": "3.0.0-dev.1794830522-2b3dbd432",
-    "@discordjs/ws": "3.0.0-dev.1794830522-2b3dbd432",
-    "discord-api-types": "^0.38.57"
+    "@discordjs/core": "3.0.0-dev.1795564932-32f16f4b6",
+    "@discordjs/rest": "3.0.0-dev.1795564932-32f16f4b6",
+    "@discordjs/ws": "3.0.0-dev.1795564932-32f16f4b6",
+    "discord-api-types": "^0.38.60"
   },
   "overrides": {
     "@vladfrangu/async_event_emitter": "https://github.com/vladfrangu/async_event_emitter#877001a",
-    "discord-api-types": "https://github.com/discordjs/discord-api-types#21c2f41"
+    "discord-api-types": "https://github.com/discordjs/discord-api-types#003f099"
   },
   "patchedDependencies": {
     "@vladfrangu/async_event_emitter@github:vladfrangu/async_event_emitter#877001a": "patches/@vladfrangu+async_event_emitter.patch",
-    "discord-api-types@github:discordjs/discord-api-types#21c2f41": "patches/discord-api-types.patch"
+    "discord-api-types@github:discordjs/discord-api-types#003f099": "patches/discord-api-types.patch"
   },
   "trustedDependencies": []
 }

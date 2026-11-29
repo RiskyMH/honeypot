@@ -5,10 +5,10 @@
     "": {
       "name": "honeypot",
       "dependencies": {
-        "@discordjs/core": "3.0.0-dev.1794830522-2b3dbd432",
-        "@discordjs/rest": "3.0.0-dev.1794830522-2b3dbd432",
-        "@discordjs/ws": "3.0.0-dev.1794830522-2b3dbd432",
-        "discord-api-types": "^0.38.57",
+        "@discordjs/core": "3.0.0-dev.1795564932-32f16f4b6",
+        "@discordjs/rest": "3.0.0-dev.1795564932-32f16f4b6",
+        "@discordjs/ws": "3.0.0-dev.1795564932-32f16f4b6",
+        "discord-api-types": "^0.38.60",
       },
       "devDependencies": {
         "@types/bun": "npm:bun-types@^1.4.4",
@@ -19,30 +19,30 @@
   "trustedDependencies": [],
   "patchedDependencies": {
     "@vladfrangu/async_event_emitter@github:vladfrangu/async_event_emitter#877001a": "patches/@vladfrangu+async_event_emitter.patch",
-    "discord-api-types@github:discordjs/discord-api-types#21c2f41": "patches/discord-api-types.patch",
+    "discord-api-types@github:discordjs/discord-api-types#003f099": "patches/discord-api-types.patch",
   },
   "overrides": {
     "@vladfrangu/async_event_emitter": "https://github.com/vladfrangu/async_event_emitter#877001a",
-    "discord-api-types": "https://github.com/discordjs/discord-api-types#21c2f41",
+    "discord-api-types": "https://github.com/discordjs/discord-api-types#003f099",
   },
   "packages": {
-    "@discordjs/collection": ["@discordjs/collection@3.0.0-dev.1794830522-2b3dbd432", "", {}, "sha512-2Uu9UH/teViFfK2wsHlhl3Vm/QfwaZ6IacW5GfXkgXTPG87gqGgImyWMkUJIyiHcu74B6IqXULEro36rHHikLw=="],
+    "@discordjs/collection": ["@discordjs/collection@3.0.0-dev.1795564932-32f16f4b6", "", {}, "sha512-qyCHFFC7Gh3wyFn0Blko7s5VaoqTTRbZ9fcxj+p/+0bHnfgg63sRCTMnErbtou7irQmwHAueZS2jiWXVc0ISVg=="],
 
-    "@discordjs/core": ["@discordjs/core@3.0.0-dev.1794830522-2b3dbd432", "", { "dependencies": { "@discordjs/rest": "3.0.0-dev.1794830522-2b3dbd432", "@discordjs/util": "2.0.0-dev.1794830522-2b3dbd432", "@discordjs/ws": "3.0.0-dev.1794830522-2b3dbd432", "@sapphire/snowflake": "^3.5.5", "@vladfrangu/async_event_emitter": "^2.4.7", "discord-api-types": "^0.38.54" } }, "sha512-c0uzg8gaa2VSht7IxDghB6lfjyPzIqz43vr1HbW5w0yFmTiLkzrtZ3IhlmUbfkF5k85xBxe++UgQu+G2oqJr5w=="],
+    "@discordjs/core": ["@discordjs/core@3.0.0-dev.1795564932-32f16f4b6", "", { "dependencies": { "@discordjs/rest": "3.0.0-dev.1795564932-32f16f4b6", "@discordjs/util": "2.0.0-dev.1795564932-32f16f4b6", "@discordjs/ws": "3.0.0-dev.1795564932-32f16f4b6", "@sapphire/snowflake": "^4.0.0", "@vladfrangu/async_event_emitter": "^2.4.7", "discord-api-types": "^0.38.59" } }, "sha512-yML9Q1xkTAfPDp4JvJzMg4FueCpfKOJvV51WMhZZ/Z7eEAg1B7yiQz1DODicnpHDnG81V27LMl2aSk/KbI2aFA=="],
 
-    "@discordjs/rest": ["@discordjs/rest@3.0.0-dev.1794830522-2b3dbd432", "", { "dependencies": { "@discordjs/collection": "3.0.0-dev.1794830522-2b3dbd432", "@discordjs/util": "2.0.0-dev.1794830522-2b3dbd432", "@sapphire/async-queue": "^1.5.5", "@sapphire/snowflake": "^3.5.5", "@vladfrangu/async_event_emitter": "^2.4.7", "discord-api-types": "^0.38.54", "magic-bytes.js": "^1.13.1", "tslib": "^2.8.1", "undici": "^8.10.1", "uuid": "^14.0.2" } }, "sha512-2iBcaNJIiKyW26e9WIDCeaOumPfZFWmUhLZyz59SzWWEMRzim7BwDx9uqN6lZLHbMYBWkVDK1vMMJi4cb4DO/A=="],
+    "@discordjs/rest": ["@discordjs/rest@3.0.0-dev.1795564932-32f16f4b6", "", { "dependencies": { "@discordjs/collection": "3.0.0-dev.1795564932-32f16f4b6", "@discordjs/util": "2.0.0-dev.1795564932-32f16f4b6", "@sapphire/async-queue": "^2.0.0", "@sapphire/snowflake": "^4.0.0", "@vladfrangu/async_event_emitter": "^2.4.7", "discord-api-types": "^0.38.59", "magic-bytes.js": "^1.13.1", "tslib": "^2.8.1", "undici": "^8.12.4", "uuid": "^14.0.2" } }, "sha512-tMyrwPthNeG4xEBLwqbLcWktaxoftydANSyddBq8FE9fCLWmSmEVIuIR/SQ8p2ZdlLjweWVCXvqgmXxspiD5Cg=="],
 
-    "@discordjs/util": ["@discordjs/util@2.0.0-dev.1794830522-2b3dbd432", "", { "dependencies": { "discord-api-types": "^0.38.54" } }, "sha512-V5SYBMkHkqhp1L+05+MwyOMI78XOddNiAX4oNMxPqt7cGslc4OmVZXC8XjSLJZDGrC2TTlZW+Pf4DnCJCP8tZg=="],
+    "@discordjs/util": ["@discordjs/util@2.0.0-dev.1795564932-32f16f4b6", "", { "dependencies": { "discord-api-types": "^0.38.59" } }, "sha512-9FFCZ2PxtDuAoJp0PIifK4IrdvVlDJxAOxvDC3/VzWQkhP5ZIypGob+ye1MZzis0JU+ocQRKl/NHA/Sf0LuU0Q=="],
 
-    "@discordjs/ws": ["@discordjs/ws@3.0.0-dev.1794830522-2b3dbd432", "", { "dependencies": { "@discordjs/collection": "3.0.0-dev.1794830522-2b3dbd432", "@discordjs/util": "2.0.0-dev.1794830522-2b3dbd432", "@sapphire/async-queue": "^1.5.5", "@types/ws": "^8.18.1", "@vladfrangu/async_event_emitter": "^2.4.7", "discord-api-types": "^0.38.54", "tslib": "^2.8.1", "ws": "^8.21.3" } }, "sha512-VMwRxVpB4enwymmYEpfQqMJIwWhZk0+nL0K8wAOM3AwJIGnuo0EWUh6N7JjoMtGiPy267N9IRt7/gLD+E2vNnA=="],
+    "@discordjs/ws": ["@discordjs/ws@3.0.0-dev.1795564932-32f16f4b6", "", { "dependencies": { "@discordjs/collection": "3.0.0-dev.1795564932-32f16f4b6", "@discordjs/util": "2.0.0-dev.1795564932-32f16f4b6", "@sapphire/async-queue": "^2.0.0", "@types/ws": "^8.18.1", "@vladfrangu/async_event_emitter": "^2.4.7", "discord-api-types": "^0.38.59", "tslib": "^2.8.1", "ws": "^8.23.0" } }, "sha512-xMQ86+OOMAdIOlDVTVDWKdS9N9M7qgYZ9Yva92//USVCoNBRTwUuccrnW+d0Cl64qgl0Xj+74L9hAyAHOMgxMw=="],
 
-    "@sapphire/async-queue": ["@sapphire/async-queue@1.5.5", "", {}, "sha512-cvGzxbba6sav2zZkH8GPf2oGk9yYoD5qrNWdu9fRehifgnFZJMV+nuy2nON2roRO4yQQ+v7MK/Pktl/HgfsUXg=="],
+    "@sapphire/async-queue": ["@sapphire/async-queue@2.0.0", "", {}, "sha512-BqlrJvCXVW3rrWYq6+2o3dYTBh2Qku1oLpIE2aO5GJaSOwp29XrlLe6pUTCWIKUmCN6WtvY1UOakMqefMuMSfA=="],
 
-    "@sapphire/snowflake": ["@sapphire/snowflake@3.5.5", "", {}, "sha512-xzvBr1Q1c4lCe7i6sRnrofxeO1QTP/LKQ6A6qy0iB4x5yfiSfARMEQEghojzTNALDTcv8En04qYNIco9/K9eZQ=="],
+    "@sapphire/snowflake": ["@sapphire/snowflake@4.0.0", "", {}, "sha512-R/oVZIaTYqv3a2Y2GTHOKDLXSZuWyLKSFUQ+WGGIpTNv4Yz45iPOz6fSUtgFMKwVC3uK3NRBtCS4K5cmyVTMnA=="],
 
     "@types/bun": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
-    "@types/node": ["@types/node@26.6.6", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog=="],
+    "@types/node": ["@types/node@26.6.11", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ=="],
 
     "@types/ws": ["@types/ws@8.18.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w=="],
 
@@ -88,7 +88,7 @@
 
     "@vladfrangu/async_event_emitter": ["@vladfrangu/async_event_emitter@github:vladfrangu/async_event_emitter#877001a", {}, "vladfrangu-async_event_emitter-877001a", "sha512-34AV6UVwNWpQ/y4ekw3/k7LSD1Imtirn+LQrsnIA1lODK+BgNmEPFp3ll/l/jzjvrOp5fa/Ii+XRWDZvgpUL1w=="],
 
-    "discord-api-types": ["discord-api-types@github:discordjs/discord-api-types#21c2f41", { "hasInstallScript": true }, "discordjs-discord-api-types-21c2f41", "sha512-EaPH6xhHVkJnfg42SaCN3C8uWaY7VGonE8SklPOleNXxUD8Bocy040CPOMTX3kwaAwu5TK1G24x+OzAZ7ZRVRw=="],
+    "discord-api-types": ["discord-api-types@github:discordjs/discord-api-types#003f099", { "hasInstallScript": true }, "discordjs-discord-api-types-003f099", "sha512-TarYzH7AD3BYCfHuFMTh4gSVS0aDr4DQh7CSQTJJJaWwCtFa7EQtlJ125tUSgo1Ki1J14JORqsluUjZ565DI9Q=="],
 
     "magic-bytes.js": ["magic-bytes.js@1.13.1", "", {}, "sha512-x5sn4UX2k5gCWlcfmoFwG4TPie8+dctESyqOBdhB5p6MsgWXdBKGmt9nXPObj/JI50TTL928lc5Yt1WntMn1bw=="],
 
@@ -96,12 +96,12 @@
 
     "typescript": ["typescript@7.0.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.0.2", "@typescript/typescript-darwin-arm64": "7.0.2", "@typescript/typescript-darwin-x64": "7.0.2", "@typescript/typescript-freebsd-arm64": "7.0.2", "@typescript/typescript-freebsd-x64": "7.0.2", "@typescript/typescript-linux-arm": "7.0.2", "@typescript/typescript-linux-arm64": "7.0.2", "@typescript/typescript-linux-loong64": "7.0.2", "@typescript/typescript-linux-mips64el": "7.0.2", "@typescript/typescript-linux-ppc64": "7.0.2", "@typescript/typescript-linux-riscv64": "7.0.2", "@typescript/typescript-linux-s390x": "7.0.2", "@typescript/typescript-linux-x64": "7.0.2", "@typescript/typescript-netbsd-arm64": "7.0.2", "@typescript/typescript-netbsd-x64": "7.0.2", "@typescript/typescript-openbsd-arm64": "7.0.2", "@typescript/typescript-openbsd-x64": "7.0.2", "@typescript/typescript-sunos-x64": "7.0.2", "@typescript/typescript-win32-arm64": "7.0.2", "@typescript/typescript-win32-x64": "7.0.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA=="],
 
-    "undici": ["undici@8.13.1", "", {}, "sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg=="],
+    "undici": ["undici@8.14.0", "", {}, "sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
 
     "uuid": ["uuid@14.0.3", "", { "bin": { "uuid": "dist-node/bin/uuid" } }, "sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw=="],
 
-    "ws": ["ws@8.23.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="],
+    "ws": ["ws@8.23.1", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA=="],
   }
 }

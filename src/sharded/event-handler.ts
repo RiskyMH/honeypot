@@ -38,8 +38,6 @@ const redisBlocking = getRedis();
 const redisPubSub = getRedis();
 
 const rest = createRest(token, {
-    rejectOnRateLimit: (rateLimitData) =>
-        ["/channels/:id/messages/:id/reactions"].includes(rateLimitData.route),
     retries: 10,
     retryBackoff: (route, statusCode, retryCount) =>
         statusCode === null ? 15 : 500 * 2 ** retryCount,
