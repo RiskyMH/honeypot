@@ -5,7 +5,7 @@ import { honeypotWarningMessage, defaultHoneypotWarningMessage, defaultHoneypotU
 import { channelWarmerExperiment, randomChannelNameExperiment } from "../cron/experiments";
 import getBadWords from "../utils/bad-words.macro" with { type: "macro" };
 import { HAS_MESSAGE_INTENT } from "../utils/constants";
-import { getCommandIdCache, getGuildInfo, removeFromDeleteMessageCache, setSubscribedChannelCache } from "../utils/cache";
+import { getCommandIdCache, getGuildInfo, removeFromDeleteMessageCache } from "../utils/cache";
 import { DiscordAPIError } from "@discordjs/rest";
 import { styleText } from "node:util";
 import { getDiscordDate, hasPermission, trim } from "../utils/tools";
@@ -21,7 +21,7 @@ const containsBadWord = (text: string): string | null => {
 
 const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
     event: GatewayDispatchEvents.InteractionCreate,
-    handler: async ({ data: interaction, api, redis, db }) => {
+    handler: async ({ data: interaction, api, redis, db, gateway }) => {
         const guildId = interaction.guild_id;
         const userId = interaction.member?.user.id || interaction.user?.id;
         if (!userId) return console.error("No user ID found in interaction, skipping????");
@@ -392,7 +392,8 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                     content: `Honeypot config updated!\n-# - Channels: ${allChannels.map(c => `<#${c.channel_id}>`).join(", ")}\n-# - Log Channel: ${newConfig.log_channel_id ? `<#${newConfig.log_channel_id}>` : '*(Not set)*'}\n-# - Action: **${newConfig.action}**${newConfig.experiments.length > 0 ? `\n-# - Experiments: ${newConfig.experiments.map(e => `\`${e}\``).join(", ")}` : ''}`,
                     allowed_mentions: {},
                 });
-                if (redis) setSubscribedChannelCache(guildId, allChannels.map(c => c.channel_id), redis);
+                void gateway?.setSubscribedChannelCache(guildId, allChannels.map(c => c.channel_id))
+                    .catch((err) => console.error("WATCHED filter update failed:", err));
                 for (const id of selectedChannelIds) errorfulChannels.delete(id);
 
                 // clean up old warning messages from channels that were removed

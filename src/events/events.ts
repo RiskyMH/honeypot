@@ -10,7 +10,8 @@ export type EventHandler<K extends GatewayDispatchEvents = GatewayDispatchEvents
         api: API | API2,
         applicationId: string,
         redis?: Bun.RedisClient,
-        db: typeof import("../utils/db")
+        db: typeof import("../utils/db"),
+        gateway?: import("../utils/discord-proxy-ws").WsBot
     }) => Promise<any>;
 };
 

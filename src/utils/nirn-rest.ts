@@ -91,8 +91,7 @@ export class NirnRest extends REST {
             handlerSweepInterval: 0,
             hashSweepInterval: 0,
             makeRequest: async (url: string, init: import('undici').RequestInit & RequestInit) => {
-                const res = await fetch(url, { ...init, unix, timeout: 30 * 60 * 1000 });
-                return res as unknown as ResponseLike;
+                return fetch(url, { ...init, unix, timeout: 30 * 60 * 1000 });
             },
         });
         this.proxyUrl = base;

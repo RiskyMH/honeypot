@@ -3,7 +3,7 @@ import type { EventHandler } from "./events";
 import type { API } from "@discordjs/core";
 import type { API as API2 } from "@discordjs/core/http-only";
 import { honeypotWarningMessage } from "../utils/messages";
-import { addToDeleteMessageCache, getCommandIdCache, invalidateGuildInfoCache, removeFromDeleteMessageCache, removeGuildSubscribedChannelCache, setGuildInfoCache, setSubscribedChannelCache } from "../utils/cache";
+import { addToDeleteMessageCache, getCommandIdCache, invalidateGuildInfoCache, removeFromDeleteMessageCache, setGuildInfoCache } from "../utils/cache";
 import randomChannelNames from "../utils/random-channel-names.yaml";
 import { getRoleMemberCounts } from "../utils/discord-api";
 import { DiscordAPIError } from "@discordjs/rest";
@@ -13,7 +13,7 @@ import { hasPermission } from "../utils/tools";
 
 const handler: EventHandler<GatewayDispatchEvents.GuildCreate> = {
     event: GatewayDispatchEvents.GuildCreate,
-    handler: async ({ data: guild, api, applicationId, redis, db }) => {
+    handler: async ({ data: guild, api, applicationId, redis, db, gateway }) => {
         // if the guild is unavailable, we can’t do anything, so just skip it. We’ll get another event when it becomes available again
         if (guild.unavailable) return;
 
@@ -68,7 +68,8 @@ const handler: EventHandler<GatewayDispatchEvents.GuildCreate> = {
             });
             if (channelId) {
                 await db.setHoneypotChannels(guild.id, [{ channel_id: channelId, msg_id: msgId }]);
-                if (redis) setSubscribedChannelCache(guild.id, [channelId], redis);
+                void gateway?.setSubscribedChannelCache(guild.id, [channelId])
+                    .catch((err) => console.error("WATCHED filter update failed:", err));
             }
             redis?.publish("guild_count", "+1");
             if (!setupSuccess && guild.system_channel_id) {
@@ -100,7 +101,8 @@ const handler: EventHandler<GatewayDispatchEvents.GuildCreate> = {
                     if (discordErr && (discordErr.code === RESTJSONErrorCodes.UnknownGuild)) {
                         await db.deleteConfig(guild.id);
                         invalidateGuildInfoCache(guild.id, redis);
-                        if (redis) removeGuildSubscribedChannelCache(guild.id, redis);
+                        void gateway?.removeGuildSubscribedChannelCache(guild.id)
+                            .catch((err) => console.error("WATCHED filter update failed:", err));
                         redis?.publish("guild_count", "-1");
                         console.log(`Bot was shortly kicked after addition (prob anti nuke bot)`);
                     } else {

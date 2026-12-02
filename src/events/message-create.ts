@@ -2,10 +2,10 @@ import { GatewayDispatchEvents, RESTJSONErrorCodes, MessageReferenceType, Messag
 import type { EventHandler } from "./events";
 import type { API } from "@discordjs/core";
 import type { API as API2 } from "@discordjs/core/http-only";
-import { addToEnsureMsgDeleteQueue, getDmChannelCache, getGuildInfo, getSubscribedChannelCache, setDmChannelCache, setSubscribedChannelCache, unsetIsAlreadyModerating, upsertIsAlreadyModerating } from "../utils/cache";
+import { addToEnsureMsgDeleteQueue, getDmChannelCache, getGuildInfo, setDmChannelCache, unsetIsAlreadyModerating, upsertIsAlreadyModerating } from "../utils/cache";
 import { CUSTOM_EMOJI_ID, HAS_MESSAGE_INTENT } from "../utils/constants";
 import { honeypotUserDMMessage, honeypotWarningMessage, logActionMessage } from "../utils/messages";
-import { DiscordAPIError } from "@discordjs/rest";
+import { DiscordAPIError, HTTPError } from "@discordjs/rest";
 import { styleText } from "node:util";
 import { getDiscordDate, reduceMapSize, reduceSetSize } from "../utils/tools";
 import type { HoneypotConfig, HoneypotChannel } from "../utils/db";
@@ -13,7 +13,7 @@ import type { HoneypotConfig, HoneypotChannel } from "../utils/db";
 
 const handler: EventHandler<GatewayDispatchEvents.MessageCreate> = {
     event: GatewayDispatchEvents.MessageCreate,
-    handler: async ({ data: message, api, applicationId, redis, db }) => {
+    handler: async ({ data: message, api, applicationId, redis, db, gateway }) => {
         if (!message.guild_id) return;
 
         // if a user used a slash command, attribute it to the user instead of ignoring as its a bot msg
@@ -26,7 +26,7 @@ const handler: EventHandler<GatewayDispatchEvents.MessageCreate> = {
                 msgType: message.type,
                 fullMember: message.interaction?.member,
                 fullUser: message.interaction_metadata.user,
-            }, api, db, redis);
+            }, api, db, redis, gateway);
         }
 
         // if it's a normal message, only trigger if it's not a bot (to avoid spam as we trust actual bots more)
@@ -40,7 +40,7 @@ const handler: EventHandler<GatewayDispatchEvents.MessageCreate> = {
                 msgType: message.type,
                 fullMember: message.member,
                 fullUser: message.author,
-            }, api, db, redis);
+            }, api, db, redis, gateway);
         }
 
         // if it's a bot message, still get the proxy to properly subscribe and avoid seeing the spam
@@ -51,7 +51,8 @@ const handler: EventHandler<GatewayDispatchEvents.MessageCreate> = {
             if (!config || !config.action) return;
             if (channels.some(c => c.channel_id === message.channel_id)) return;
             const ids = channels.map(c => c.channel_id);
-            setSubscribedChannelCache(message.guild_id, ids.length > 0 ? ids : ["none"], redis);
+            void gateway?.setSubscribedChannelCache(message.guild_id, ids.length > 0 ? ids : null)
+                .catch((err) => console.error("WATCHED filter update failed:", err));
         }
     }
 };
@@ -61,14 +62,10 @@ const onMessage = async (
         : { userId: string, channelId: string, guildId: string, messageId?: string, threadId?: string, msgType?: MessageType, fullUser?: APIUser, fullMember?: PartialAPIMessageInteractionGuildMember },
     api: API | API2,
     db: typeof import("../utils/db"),
-    redis?: Bun.RedisClient
+    redis?: Bun.RedisClient,
+    gateway?: import("../utils/discord-proxy-ws").WsBot
 ) => {
     try {
-        if (!process.env.HAS_PROXY_WS && redis) {
-            const channels = await getSubscribedChannelCache(guildId, redis)
-            if (channels && !channels.includes(channelId)) return;
-        }
-
         const result = await db.getConfigWithChannels(guildId);
         if (!result) return;
 
@@ -78,9 +75,10 @@ const onMessage = async (
         // THE IMPORTANT CHECK
         const matchedChannel = channels.find(c => c.channel_id === channelId);
         if (!matchedChannel) {
-            if (redis) {
+            if (gateway) {
                 const ids = channels.map(c => c.channel_id);
-                setSubscribedChannelCache(guildId, ids.length > 0 ? ids : ["none"], redis);
+                void gateway.setSubscribedChannelCache(guildId, ids.length > 0 ? ids : null)
+                    .catch((err) => console.error("WATCHED filter update failed:", err));
             }
             // the last return statement before banning said person
             return;
@@ -323,6 +321,8 @@ async function maybeForwardMessage(api: API | API2, guildId: string, channelId: 
         } else if (`${err}` === "AbortError: The operation was aborted." || `${err}` === "Error: Request aborted manually") {
             console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
         } else if (discordApiError && (discordApiError.code === RESTJSONErrorCodes.MissingAccess || discordApiError.code === RESTJSONErrorCodes.MissingPermissions)) {
+            console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
+        } else if (err instanceof HTTPError && (err.status === 403)) {
             console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
         } else {
             console.log(`Failed to forward message to log channel: ${err}`);

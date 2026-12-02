@@ -1,10 +1,9 @@
 import { GatewayDispatchEvents } from "discord-api-types/v10";
 import type { EventHandler } from "./events";
-import { setSubscribedChannelCache } from "../utils/cache";
 
 const handler: EventHandler<GatewayDispatchEvents.MessageDelete> = {
     event: GatewayDispatchEvents.MessageDelete,
-    handler: async ({ data: message, api, applicationId, redis, db }) => {
+    handler: async ({ data: message, api, applicationId, redis, db, gateway }) => {
         if (!message.guild_id) return;
         try {
             await db.unsetHoneypotMsg(message.guild_id, message.id);
@@ -18,7 +17,8 @@ const handler: EventHandler<GatewayDispatchEvents.MessageDelete> = {
                 if (!config || !config.action) return;
                 if (channels.some(c => c.channel_id === message.channel_id)) return;
                 const ids = channels.map(c => c.channel_id);
-                setSubscribedChannelCache(message.guild_id, ids.length > 0 ? ids : ["none"], redis);
+                void gateway?.setSubscribedChannelCache(message.guild_id, ids.length > 0 ? ids : null)
+                    .catch((err) => console.error("WATCHED filter update failed:", err));
             }
 
         } catch (err) {

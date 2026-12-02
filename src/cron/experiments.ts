@@ -9,7 +9,6 @@ import { calculateShardId } from "@discordjs/util";
 import { styleText } from "node:util";
 import type { HoneypotConfig, HoneypotWebhook } from "../utils/db";
 import { honeypotWarningMessage } from "../utils/messages";
-import { removeGuildSubscribedChannelCache, setSubscribedChannelCache } from "../utils/cache";
 
 // Cron fires at :01, :16, :31, :46 UTC — map wall-clock to most recent past slot.
 function currentShardUTC(now = new Date()): number {
@@ -160,7 +159,7 @@ const TOTAL_SHARDS = 96;
 const cron: Cron = {
     name: "Experiment Runner",
     frequency: "1,16,31,46 * * * *",
-    run: async (api, db, redis) => {
+    run: async (api, db, redis, gateway) => {
         // intentionally only run one at a time with delay to avoid rate limits (as least important feature)
         const currentShard = currentShardUTC();
 
@@ -295,7 +294,8 @@ const cron: Cron = {
                         const guildModeratedCount = await db.getModeratedCount(config.guild_id, channels.length > 1 ? channel.channel_id : null);
                         const newChannel = await channelRecreateExperiment(api, config.guild_id, channel.channel_id, guildModeratedCount, existingMessages.warning_message || undefined, config);
                         await db.replaceHoneypotChannel(config.guild_id, channel.channel_id, newChannel.channel, newChannel.message);
-                        if (redis) removeGuildSubscribedChannelCache(config.guild_id, redis);
+                        void gateway?.removeGuildSubscribedChannelCache(config.guild_id)
+                            .catch((err) => console.error("WATCHED filter update failed:", err));
                     } catch (err) {
                         const discordErrorCode = err instanceof DiscordAPIError ? err.code : null;
                         if (discordErrorCode === RESTJSONErrorCodes.UnknownChannel) {
@@ -325,9 +325,10 @@ const cron: Cron = {
                     }
                 }
 
-                if (redis && channels.length > 0) {
+                if (gateway && channels.length > 0) {
                     const channels = await db.getChannels(config.guild_id);
-                    setSubscribedChannelCache(config.guild_id, channels.map(c => c.channel_id), redis);
+                    void gateway.setSubscribedChannelCache(config.guild_id, channels.map(c => c.channel_id))
+                        .catch((err) => console.error("WATCHED filter update failed:", err));
                 }
 
             }

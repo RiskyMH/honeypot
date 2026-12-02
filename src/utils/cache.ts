@@ -76,20 +76,6 @@ export const getDmChannelCache = (userId: string, redis: Bun.RedisClient) => {
   return redis.hget("user_dm_channel", userId);
 }
 
-const weekSeconds = 7 * 24 * 60 * 60;
-export const setSubscribedChannelCache = (guildId: string, channelIds: string[], redis: Bun.RedisClient) => {
-  redis.hsetex("discord_ws_config:guild-channels", "EX", weekSeconds, "FIELDS", 1, guildId, channelIds.join(","));
-}
-export const getSubscribedChannelCache = async (guildId: string, redis: Bun.RedisClient) => {
-  const channels = await redis.hget("discord_ws_config:guild-channels", guildId);
-  if (!channels) return null;
-  return channels.split(",");
-}
-export const removeGuildSubscribedChannelCache = (guildId: string, redis: Bun.RedisClient) => {
-  redis.hdel("discord_ws_config:guild-channels", guildId);
-}
-
-
 // to delete messages (from sending nice into msg in honeypot channel) to ensure its cleaned up even cross-restarts
 export const addToDeleteMessageCache = (channelId: string, messageId: string, redis: Bun.RedisClient) => {
   return redis.sadd("delete_message", `${channelId}:${messageId}`);

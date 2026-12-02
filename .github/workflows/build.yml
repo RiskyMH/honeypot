@@ -40,7 +40,6 @@ jobs:
             ws:
               - Dockerfile.ws
               - src/sharded/discord-ws.ts
-              - src/utils/initial-presence.ts
               # - package.json
               # - bun.lock
               # (if there is a meaningfull change to @discordjs/ws i'll manually trigger a build)

@@ -1,47 +1,4 @@
 services:
-   discord-ws:
-     image: ghcr.io/riskymh/honeypot-ws:latest
-     build: 
-       context: .
-       dockerfile: Dockerfile.ws
-     restart: unless-stopped
-     init: true
-     depends_on:
-       - discord-events # seems backwards, but we need to configure our "events we want to receive"
-       - redis
-     environment:
-       DISCORD_TOKEN: ${DISCORD_TOKEN:?REQUIRED}
-       REDIS_URL: redis+unix:///redis/redis.sock
-       INIT_SHARDS_MULTIPLIER: ${INIT_SHARDS_MULTIPLIER:-1}
-       COMPRESS_WEBSOCKETS: ${COMPRESS_WEBSOCKETS:-false}
-       REPLICA_ID: '{{.Task.Slot}}' 
-       REPLICA_COUNT: 1 # ${WS_REPLICAS:-1}
-       NODE_ENV: production
-       FORCE_COLOR: 1
-     volumes:
-        - redis:/redis
-     stop_grace_period: 40s
-     deploy:
-      # todo: make this possible, but rn it just makes double events 
-      #  replicas: ${WS_REPLICAS:-1}
-       resources:
-         limits:
-           memory: 1G
-         reservations:
-           memory: 25M
-       update_config:
-         order: stop-first
-         parallelism: 0
-         failure_action: rollback
-         max_failure_ratio: 0
-         monitor: 5s
-       restart_policy:
-         condition: any
-     ulimits:
-      nofile:
-        soft: 65536
-        hard: 65536
-
    discord-events:
      image: ghcr.io/riskymh/honeypot-events:latest
      build: 
@@ -52,6 +9,7 @@ services:
      depends_on:
        - redis
        - discord-proxy-http
+       - discord-ws
      environment:
        DATABASE_URL: ${DATABASE_URL:-sqlite:///data/honeypot.sqlite}
        DISCORD_TOKEN: ${DISCORD_TOKEN:?REQUIRED}
@@ -62,6 +20,7 @@ services:
        REPLICA_ID: '{{.Task.Slot}}'
        REPLICA_COUNT: ${EVENTS_REPLICAS:-1}
        DISCORD_HTTP_PROXY_URL: unix:///run/discord/http.sock
+       WS_SOCKET: /run/discord/ws.sock
        BUN_CONFIG_MAX_HTTP_REQUESTS: 4096
      volumes:
         - data:/data
@@ -133,12 +92,45 @@ services:
        restart_policy:
          condition: any
 
+   discord-ws:
+     image: ghcr.io/riskymh/discord-proxy-ws:b1c2d7a # pin specific commit
+     restart: unless-stopped
+     init: true
+     ports:
+        - "${WS_METRICS_PORT:-8001}:8001"
+     environment:
+       WS_SOCKET: /run/discord/ws.sock
+       RESTORE_CACHE_DIR: /var/lib/discord-ws
+       WS_METRICS_PORT: 8001
+     volumes:
+        - discord-sockets:/run/discord
+        - ws-cache:/var/lib/discord-ws
+     stop_grace_period: 40s
+     deploy:
+       resources:
+        #  limits:
+        #    memory: 1G
+         reservations:
+           memory: 25M
+       update_config:
+         order: stop-first
+         parallelism: 0
+         failure_action: rollback
+         max_failure_ratio: 0
+         monitor: 5s
+       restart_policy:
+         condition: any
+     ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
    discord-proxy-http:
-    image: ghcr.io/riskymh/discord-proxy-http:latest
+    image: ghcr.io/riskymh/discord-proxy-http:b1c2d7a # pin specific commit
     restart: unless-stopped
     init: true
     ports:
-        - "${DISCORD_HTTP_PORT:-8002}:8002"
+        - "${HTTP_METRICS_PORT:-8002}:8002"
     environment:
       HTTP_SOCKET: /run/discord/http.sock
       HTTP_METRICS_PORT: 8002
@@ -199,4 +191,6 @@ volumes:
   redis-data:
     driver: local
   discord-sockets:
+    driver: local
+  ws-cache:
     driver: local
