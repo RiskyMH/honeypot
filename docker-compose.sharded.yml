@@ -51,7 +51,7 @@ services:
      init: true
      depends_on:
        - redis
-       - nirn-proxy
+       - discord-proxy-http
      environment:
        DATABASE_URL: ${DATABASE_URL:-sqlite:///data/honeypot.sqlite}
        DISCORD_TOKEN: ${DISCORD_TOKEN:?REQUIRED}
@@ -61,11 +61,12 @@ services:
        REDIS_URL: redis+unix:///redis/redis.sock
        REPLICA_ID: '{{.Task.Slot}}'
        REPLICA_COUNT: ${EVENTS_REPLICAS:-1}
-       NIRN_PROXY_URL: ${NIRN_PROXY_URL:-http://nirn-proxy:8080}
+       DISCORD_HTTP_PROXY_URL: unix:///run/discord/http.sock
        BUN_CONFIG_MAX_HTTP_REQUESTS: 4096
      volumes:
         - data:/data
         - redis:/redis
+        - discord-sockets:/run/discord
      stop_grace_period: 60m
      deploy:
        replicas: ${EVENTS_REPLICAS:-1}
@@ -132,27 +133,24 @@ services:
        restart_policy:
          condition: any
 
-   nirn-proxy:
-    image: ${NIRN_IMAGE:-ghcr.io/germanoeich/nirn-proxy:main}
+   discord-proxy-http:
+    image: ghcr.io/riskymh/discord-proxy-http:latest
     restart: unless-stopped
     init: true
     ports:
-        - "${NIRN_METRICS_PORT:-9000}:9000"
+        - "${DISCORD_HTTP_PORT:-8002}:8002"
     environment:
-      PORT: 8080
-      METRICS_PORT: 9000
-      LOG_LEVEL: ${NIRN_LOG_LEVEL:-error}
-      REQUEST_TIMEOUT: ${NIRN_REQUEST_TIMEOUT:-5000}
-      BOT_RATELIMIT_OVERRIDES: ${BOT_RATELIMIT_OVERRIDES:-}
-      BUFFER_SIZE: ${NIRN_BUFFER_SIZE:-100}
-      # ALLOW_CONCURRENT_REQUESTS: ${NIRN_ALLOW_CONCURRENT_REQUESTS:-true}
-      DISABLE_HTTP_2: ${NIRN_DISABLE_HTTP_2:-true} # "false" to enable it
+      HTTP_SOCKET: /run/discord/http.sock
+      HTTP_METRICS_PORT: 8002
+      HTTP_REQUEST_TIMEOUT_MS: 60000 # 60sec
+    volumes:
+      - discord-sockets:/run/discord
     deploy:
       resources:
         limits:
-          memory: 256M
+          memory: 128M
         reservations:
-          memory: 32M
+          memory: 5M
       update_config:
         order: start-first
         failure_action: rollback
@@ -199,4 +197,6 @@ volumes:
   redis:
     driver: local
   redis-data:
+    driver: local
+  discord-sockets:
     driver: local
