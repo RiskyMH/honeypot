@@ -10,6 +10,8 @@ const handler: EventHandler<GatewayDispatchEvents.GuildDelete> = {
             if (guild.unavailable === true) return;
             await db.deleteConfig(guild.id);
             invalidateGuildInfoCache(guild.id, redis);
+            void gateway?.removeGuildSubscribedMessageChannelCache(guild.id)
+                .catch((err) => console.error("WATCHED filter update failed:", err));
             void gateway?.removeGuildSubscribedChannelCache(guild.id)
                 .catch((err) => console.error("WATCHED filter update failed:", err));
             redis?.publish("guild_count", "-1");

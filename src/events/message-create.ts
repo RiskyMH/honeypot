@@ -44,14 +44,16 @@ const handler: EventHandler<GatewayDispatchEvents.MessageCreate> = {
         }
 
         // if it's a bot message, still get the proxy to properly subscribe and avoid seeing the spam
-        if (process.env.HAS_PROXY_WS && redis && message.guild_id) {
+        if (process.env.HAS_PROXY_WS && gateway && message.guild_id) {
             const result = await db.getConfigWithChannels(message.guild_id);
-            if (!result) return;
-            const { config, channels } = result;
-            if (!config || !config.action) return;
-            if (channels.some(c => c.channel_id === message.channel_id)) return;
-            const ids = channels.map(c => c.channel_id);
-            void gateway?.setSubscribedChannelCache(message.guild_id, ids.length > 0 ? ids : null)
+            if (!result) {
+                return void gateway.setSubscribedMessageChannelCache(message.guild_id, null)
+                    .catch((err) => console.error("WATCHED filter update failed:", err));
+            }
+
+            if (result.channels.some(c => c.channel_id === message.channel_id)) return;
+            const ids = result.channels.map(c => c.channel_id);
+            void gateway.setSubscribedMessageChannelCache(message.guild_id, ids.length > 0 ? ids : null)
                 .catch((err) => console.error("WATCHED filter update failed:", err));
         }
     }
@@ -67,7 +69,12 @@ const onMessage = async (
 ) => {
     try {
         const result = await db.getConfigWithChannels(guildId);
-        if (!result) return;
+        if (!result) {
+            // no honeypot config in db, no point in getting this guild's message spam
+            void gateway?.setSubscribedMessageChannelCache(guildId, null)
+                .catch((err) => console.error("WATCHED filter update failed:", err));
+            return;
+        }
 
         const { config, channels } = result;
         if (!config) return;
@@ -77,7 +84,7 @@ const onMessage = async (
         if (!matchedChannel) {
             if (gateway) {
                 const ids = channels.map(c => c.channel_id);
-                void gateway.setSubscribedChannelCache(guildId, ids.length > 0 ? ids : null)
+                void gateway.setSubscribedMessageChannelCache(guildId, ids.length > 0 ? ids : null)
                     .catch((err) => console.error("WATCHED filter update failed:", err));
             }
             // the last return statement before banning said person

@@ -448,6 +448,15 @@ export async function deleteWebhookByChannel(guild_id: string, channel_id: strin
   await db`DELETE FROM honeypot_webhooks WHERE guild_id = ${guild_id} AND channel_id = ${channel_id}`;
 }
 
+export async function getWatchedChannelIds(guild_id: string): Promise<string[]> {
+  const rows = await db`
+    SELECT CAST(channel_id AS VARCHAR(20)) AS channel_id FROM honeypot_channels WHERE guild_id = ${guild_id}
+    UNION SELECT CAST(log_channel_id AS VARCHAR(20)) FROM honeypot_config WHERE guild_id = ${guild_id} AND log_channel_id IS NOT NULL
+    UNION SELECT CAST(channel_id AS VARCHAR(20)) FROM honeypot_webhooks WHERE guild_id = ${guild_id}
+  `;
+  return rows.map((r: any) => r.channel_id.toString());
+}
+
 export async function deleteWebhook(webhook_id: string) {
   await db`DELETE FROM honeypot_webhooks WHERE webhook_id = ${webhook_id}`;
 }

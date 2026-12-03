@@ -68,7 +68,7 @@ const handler: EventHandler<GatewayDispatchEvents.GuildCreate> = {
             });
             if (channelId) {
                 await db.setHoneypotChannels(guild.id, [{ channel_id: channelId, msg_id: msgId }]);
-                void gateway?.setSubscribedChannelCache(guild.id, [channelId])
+                void gateway?.setSubscribedMessageChannelCache(guild.id, [channelId])
                     .catch((err) => console.error("WATCHED filter update failed:", err));
             }
             redis?.publish("guild_count", "+1");
@@ -101,6 +101,8 @@ const handler: EventHandler<GatewayDispatchEvents.GuildCreate> = {
                     if (discordErr && (discordErr.code === RESTJSONErrorCodes.UnknownGuild)) {
                         await db.deleteConfig(guild.id);
                         invalidateGuildInfoCache(guild.id, redis);
+                        void gateway?.removeGuildSubscribedMessageChannelCache(guild.id)
+                            .catch((err) => console.error("WATCHED filter update failed:", err));
                         void gateway?.removeGuildSubscribedChannelCache(guild.id)
                             .catch((err) => console.error("WATCHED filter update failed:", err));
                         redis?.publish("guild_count", "-1");

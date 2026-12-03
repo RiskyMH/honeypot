@@ -294,7 +294,7 @@ const cron: Cron = {
                         const guildModeratedCount = await db.getModeratedCount(config.guild_id, channels.length > 1 ? channel.channel_id : null);
                         const newChannel = await channelRecreateExperiment(api, config.guild_id, channel.channel_id, guildModeratedCount, existingMessages.warning_message || undefined, config);
                         await db.replaceHoneypotChannel(config.guild_id, channel.channel_id, newChannel.channel, newChannel.message);
-                        void gateway?.removeGuildSubscribedChannelCache(config.guild_id)
+                        void gateway?.removeGuildSubscribedMessageChannelCache(config.guild_id)
                             .catch((err) => console.error("WATCHED filter update failed:", err));
                     } catch (err) {
                         const discordErrorCode = err instanceof DiscordAPIError ? err.code : null;
@@ -326,8 +326,12 @@ const cron: Cron = {
                 }
 
                 if (gateway && channels.length > 0) {
-                    const channels = await db.getChannels(config.guild_id);
-                    void gateway.setSubscribedChannelCache(config.guild_id, channels.map(c => c.channel_id))
+                    const honeypotChannels = await db.getChannels(config.guild_id);
+                    void gateway.setSubscribedMessageChannelCache(config.guild_id, honeypotChannels.map(c => c.channel_id))
+                        .catch((err) => console.error("WATCHED filter update failed:", err));
+
+                    const watchedChannels = await db.getWatchedChannelIds(config.guild_id);
+                    void gateway.setSubscribedChannelCache(config.guild_id, watchedChannels.length > 0 ? watchedChannels : null)
                         .catch((err) => console.error("WATCHED filter update failed:", err));
                 }
 

@@ -140,10 +140,16 @@ export interface WsBot {
     /** `QUEUE_STATS`. */
     queueStats(): Promise<{ high: number; medium: number; low: number }>;
     /** `WATCHED MESSAGE_CHANNELS SET <guild> <ch1,ch2,...>` — set which channels in a guild produce message events. */
-    setSubscribedChannelCache(guildId: string, channelIds: string[] | null): Promise<void>;
+    setSubscribedMessageChannelCache(guildId: string, channelIds: string[] | null): Promise<void>;
     /** `WATCHED MESSAGE_CHANNELS DEL <guild>`. */
-    removeGuildSubscribedChannelCache(guildId: string): Promise<void>;
+    removeGuildSubscribedMessageChannelCache(guildId: string): Promise<void>;
     /** `WATCHED MESSAGE_CHANNELS RESET`. */
+    resetSubscribedMessageChannelCache(): Promise<void>;
+    /** `WATCHED CHANNELS SET <guild> <ch1,ch2,...>` — set which channels in a guild produce channel events. */
+    setSubscribedChannelCache(guildId: string, channelIds: string[] | null): Promise<void>;
+    /** `WATCHED CHANNELS DEL <guild>`. */
+    removeGuildSubscribedChannelCache(guildId: string): Promise<void>;
+    /** `WATCHED CHANNELS RESET`. */
     resetSubscribedChannelCache(): Promise<void>;
 }
 
@@ -166,12 +172,18 @@ export function wsBot(client: Pick<WsClient, "sendRaw">, id: string | number): W
             if (!line.startsWith("STATS ")) throw new Error(`QUEUE_STATS failed: ${line}`);
             return JSON.parse(line.slice("STATS ".length)) as { high: number; medium: number; low: number };
         }),
-        setSubscribedChannelCache: (guildId, channelIds) =>
+        setSubscribedMessageChannelCache: (guildId, channelIds) =>
             send(`WATCHED MESSAGE_CHANNELS SET ${guildId} ${channelIds === null ? "0" : channelIds.join(",")}`).then(assertOk("WATCHED MESSAGE_CHANNELS SET")),
-        removeGuildSubscribedChannelCache: (guildId) =>
+        removeGuildSubscribedMessageChannelCache: (guildId) =>
             send(`WATCHED MESSAGE_CHANNELS DEL ${guildId}`).then(assertOk("WATCHED MESSAGE_CHANNELS DEL")),
-        resetSubscribedChannelCache: () =>
+        resetSubscribedMessageChannelCache: () =>
             send("WATCHED MESSAGE_CHANNELS RESET").then(assertOk("WATCHED MESSAGE_CHANNELS RESET")),
+        setSubscribedChannelCache: (guildId, channelIds) =>
+            send(`WATCHED CHANNELS SET ${guildId} ${channelIds === null ? "0" : channelIds.join(",")}`).then(assertOk("WATCHED CHANNELS SET")),
+        removeGuildSubscribedChannelCache: (guildId) =>
+            send(`WATCHED CHANNELS DEL ${guildId}`).then(assertOk("WATCHED CHANNELS DEL")),
+        resetSubscribedChannelCache: () =>
+            send("WATCHED CHANNELS RESET").then(assertOk("WATCHED CHANNELS RESET")),
     };
 }
 

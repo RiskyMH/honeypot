@@ -392,9 +392,14 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                     content: `Honeypot config updated!\n-# - Channels: ${allChannels.map(c => `<#${c.channel_id}>`).join(", ")}\n-# - Log Channel: ${newConfig.log_channel_id ? `<#${newConfig.log_channel_id}>` : '*(Not set)*'}\n-# - Action: **${newConfig.action}**${newConfig.experiments.length > 0 ? `\n-# - Experiments: ${newConfig.experiments.map(e => `\`${e}\``).join(", ")}` : ''}`,
                     allowed_mentions: {},
                 });
-                void gateway?.setSubscribedChannelCache(guildId, allChannels.map(c => c.channel_id))
-                    .catch((err) => console.error("WATCHED filter update failed:", err));
                 for (const id of selectedChannelIds) errorfulChannels.delete(id);
+
+                if (gateway) {
+                    const honeypotChannels = allChannels.map(c => c.channel_id);
+                    void gateway.setSubscribedMessageChannelCache(guildId, honeypotChannels.length > 0 ? honeypotChannels : null)
+                        .catch((err) => console.error("WATCHED filter update failed:", err));
+                    // normal channel subscribed is lower
+                }
 
                 // clean up old warning messages from channels that were removed
                 for (const ch of removedChannels) {
@@ -468,6 +473,12 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                             console.log(`Failed to create channel webhook in InteractionCreate: ${err}`);
                         }
                     }
+                }
+
+                if (gateway) {
+                    const watchedChannels = await db.getWatchedChannelIds(guildId);
+                    void gateway.setSubscribedChannelCache(guildId, watchedChannels.length > 0 ? watchedChannels : null)
+                        .catch((err) => console.error("WATCHED filter update failed:", err));
                 }
 
                 // run experiments that were just enabled immediately
