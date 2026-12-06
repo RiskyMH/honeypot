@@ -41,21 +41,23 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
 
                 // some experiments we should only show to "power users" that may need it after seeing issues & not just clicking everything
                 const hasHoneypotHistory = await db.getGuildHasHoneypotHistory(guildId);
-
                 const manyHoneypots = config.experiments.includes("many-honeypots");
-                const experimentOptions = ([
+
+                const options = ([
                     HAS_MESSAGE_INTENT && { label: "Forward Message", value: "forward-message", description: "Forward the triggered message to the log channel", default: config.experiments.includes("forward-message") },
-                    { label: "💡 Reinvite", value: "reinvite", description: "In the DM message give an invite code to rejoin (recommended)", default: config.experiments.includes("reinvite") },
-                    { label: "Timeout First", value: "timeout-first", description: "Timeout users (for 1hr) to limit their activity on rejoin", default: config.experiments.includes("timeout-first") },
-                    // { label: "Timeout for Typing", value: "timeout-for-typing", description: "Timeout users (for 10sec) who are typing in the honeypot channel", default: config.experiments.includes("timeout-for-typing") },
+                    { label: "Reinvite", value: "reinvite", description: "In the DM message, give an invite code to rejoin", default: config.experiments.includes("reinvite") },
+                    { label: "Timeout Too", value: "timeout-first", description: "Timeout users (for 1hr) to limit their activity on rejoin", default: config.experiments.includes("timeout-first") },
+                    { label: "Warning Message", value: "warning-msg", description: "Send a warning message in the #honeypot channel", default: !config.experiments.includes("no-warning-msg") },
+                    { label: "DM Member", value: "dm", description: "Send a DM to the user that they triggered the honeypot", default: !config.experiments.includes("no-dm") },
+                ] satisfies (APISelectMenuOption | false)[]).filter(e => !!e);
+
+                const experiments = ([
+                    { label: "💡 Only More Recent Delete", value: "only-recent-delete", description: "Only delete last 15min of messages (instead of 1hr)", default: config.experiments.includes("only-recent-delete") },
                     { label: "Channel Warmer", value: "channel-warmer", description: "Keep the honeypot channel active (every day)", default: config.experiments.includes("channel-warmer") },
                     { label: "Random Channel Name", value: "random-channel-name", description: "Randomize the honeypot channel name (every day)", default: config.experiments.includes("random-channel-name") },
-                    { label: "💡 Only More Recent Delete", value: "only-recent-delete", description: "Only delete last 15min of messages (instead of 1hr)", default: config.experiments.includes("only-recent-delete") },
-                    { label: "No Warning Msg", value: "no-warning-msg", description: "Don’t include the warning message in the #honeypot channel (deletes current if already present)", default: config.experiments.includes("no-warning-msg") },
-                    { label: "No DM", value: "no-dm", description: "Don’t DM the user that they triggered the honeypot", default: config.experiments.includes("no-dm") },
                     { label: "Random Channel Name (Chaos)", value: "random-channel-name-chaos", description: "Randomise the honeypot channel name with random characters (every day)", default: config.experiments.includes("random-channel-name-chaos") },
-                    hasHoneypotHistory && { label: "⚙️ Recreate Channel", value: "recreate-channel", description: "Remake the honeypot channel (every day) - experiment may be removed & messages aren't preserved", default: config.experiments.includes("recreate-channel") },
                     { label: "💡 Many Honeypots", value: "many-honeypots", description: "Ability to create multiple honeypot channels - must submit modal and re-run /honeypot to set them", default: config.experiments.includes("many-honeypots") },
+                    hasHoneypotHistory && { label: "⚙️ Recreate Channel", value: "recreate-channel", description: "Remake the honeypot channel (every day) - experiment may be removed & messages aren't preserved", default: config.experiments.includes("recreate-channel") },
                     HAS_MESSAGE_INTENT && hasHoneypotHistory && { label: "⚙️ Ensure Message Deletion (only use if issues)", value: "ensure-msg-delete", description: "Search & delete leftover messages from moderated users 2min after moderation.", default: config.experiments.includes("ensure-msg-delete") },
                 ] satisfies (APISelectMenuOption | false)[]).filter(e => !!e);
 
@@ -72,7 +74,7 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                                 custom_id: "honeypot_channel",
                                 min_values: 1,
                                 max_values: manyHoneypots ? 10 : 1,
-                                placeholder: "Select the honeypot channel",
+                                placeholder: `Select the honeypot channel${manyHoneypots ? "s" : ""}`,
                                 channel_types: [ChannelType.GuildText, ChannelType.GuildVoice],
                                 default_values: channels.length > 0 ? channels.slice(0, manyHoneypots ? 10 : 1).map(c => ({ id: c.channel_id, type: SelectMenuDefaultValueType.Channel })) : undefined,
                                 required: true,
@@ -110,15 +112,29 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                         },
                         {
                             type: ComponentType.Label,
+                            label: "Options",
+                            // description: "Some extra choices to make",
+                            component: {
+                                type: ComponentType.CheckboxGroup,
+                                custom_id: "honeypot_options",
+                                // placeholder: "Select options to enable",
+                                options: options,
+                                min_values: 0,
+                                max_values: options.length,
+                                required: false,
+                            }
+                        },
+                        {
+                            type: ComponentType.Label,
                             label: "Experiments",
                             // description: "Some optional experimental features to try out",
                             component: {
                                 type: ComponentType.StringSelect,
                                 custom_id: "honeypot_experiments",
                                 placeholder: "Select experiments to enable",
-                                options: experimentOptions,
+                                options: experiments,
                                 min_values: 0,
-                                max_values: experimentOptions.length,
+                                max_values: experiments.length,
                                 required: false,
                             }
                         }
@@ -169,10 +185,21 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                             if (["softban", "kick", "ban", "disabled"].includes(c.value)) newConfig.action = c.value as any;
                         }
                     }
+                    if (c.type === ComponentType.CheckboxGroup) {
+                        if (c.custom_id === "honeypot_options" && Array.isArray(c.values)) {
+                            for (const val of c.values) {
+                                if (["forward-message", "reinvite", "timeout-first"].includes(val)) {
+                                    newConfig.experiments.push(val as any);
+                                }
+                            }
+                            if (!c.values.includes("warning-msg")) newConfig.experiments.push("no-warning-msg");
+                            if (!c.values.includes("dm")) newConfig.experiments.push("no-dm");
+                        }
+                    }
                     if (c.type === ComponentType.StringSelect) {
                         if (c.custom_id === "honeypot_experiments" && Array.isArray(c.values)) {
                             for (const val of c.values) {
-                                if (["no-warning-msg", "no-dm", "random-channel-name", "random-channel-name-chaos", "channel-warmer", "recreate-channel", "forward-message", "reinvite", "timeout-first", "only-recent-delete", "many-honeypots", "ensure-msg-delete"].includes(val)) {
+                                if (["random-channel-name", "random-channel-name-chaos", "channel-warmer", "recreate-channel", "only-recent-delete", "many-honeypots", "ensure-msg-delete"].includes(val)) {
                                     newConfig.experiments.push(val as any);
                                 }
                             }
@@ -389,7 +416,12 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                 // best to be 100% accurate (ie edit from at right time where there is technically another channel chosen)
                 const allChannels = await db.getChannels(guildId);
                 await interactionReply({
-                    content: `Honeypot config updated!\n-# - Channels: ${allChannels.map(c => `<#${c.channel_id}>`).join(", ")}\n-# - Log Channel: ${newConfig.log_channel_id ? `<#${newConfig.log_channel_id}>` : '*(Not set)*'}\n-# - Action: **${newConfig.action}**${newConfig.experiments.length > 0 ? `\n-# - Experiments: ${newConfig.experiments.map(e => `\`${e}\``).join(", ")}` : ''}`,
+                    content: `Honeypot config updated!\n`
+                        + `-# - Channels: ${allChannels.map(c => `<#${c.channel_id}>`).join(", ")}\n`
+                        + `-# - Log Channel: ${newConfig.log_channel_id ? `<#${newConfig.log_channel_id}>` : '*(Not set)*'}\n`
+                        + `-# - Action: **${newConfig.action}**\n`
+                        + (newConfig.experiments.length > 0 ?
+                            `-# - Options: ${newConfig.experiments.map(e => `\`${e}\``).join(", ")}` : ''),
                     allowed_mentions: {},
                 });
                 for (const id of selectedChannelIds) errorfulChannels.delete(id);
@@ -1078,7 +1110,7 @@ function validateConfigPermissions(
         }
         if (config.experiments.includes("forward-message")) {
             need(hasPermission(appPerms, PermissionFlagsBits.ReadMessageHistory),
-                `I need the Read Message History permission in <#${id}> to enable the “Forward Message” experiment.`);
+                `I need the Read Message History permission in <#${id}> to enable the “Forward Message” option.`);
         }
         if (config.experiments.includes("ensure-msg-delete")) {
             need(hasPermission(appPerms, PermissionFlagsBits.ManageMessages | PermissionFlagsBits.ReadMessageHistory),
@@ -1103,7 +1135,7 @@ function validateConfigPermissions(
                 issue(`<#${config.log_channel_id}> is not marked as NSFW, but the following honeypot channels are: ${nsfwChannels.map(id => `<#${id}>`).join(", ")}. You cannot forward messages from NSFW channels to a non-NSFW channel.`);
             }
             need(hasPermission(BigInt(logCh?.app_permissions || "0"), PermissionFlagsBits.AttachFiles),
-                `I need the Attach Files permission in <#${config.log_channel_id}> to enable the “Forward Message” experiment.`);
+                `I need the Attach Files permission in <#${config.log_channel_id}> to enable the “Forward Message” option.`);
         }
     }
 
@@ -1118,26 +1150,26 @@ function validateConfigPermissions(
     if (config.experiments.includes("reinvite") && channels[0]!) {
         const inviteCh = ch(channels[0]);
         need(!inviteCh || hasPermission(BigInt(inviteCh.permissions), PermissionFlagsBits.CreateInstantInvite),
-            `You need the Create Invite permission in <#${inviteCh?.id}> to enable the “Reinvite” experiment.`);
+            `You need the Create Invite permission in <#${inviteCh?.id}> to enable the “Reinvite” option.`);
         need(!inviteCh || hasPermission(BigInt(inviteCh.app_permissions || "0"), PermissionFlagsBits.CreateInstantInvite),
-            `I need the Create Invite permission in <#${inviteCh?.id}> to enable the “Reinvite” experiment.`);
+            `I need the Create Invite permission in <#${inviteCh?.id}> to enable the “Reinvite” option.`);
     }
 
     if (config.experiments.includes("timeout-first")) {
         need(!memberPermissions || hasPermission(BigInt(memberPermissions), PermissionFlagsBits.ModerateMembers),
-            `You need the Timeout Members permission to enable the “Timeout First” experiment.`);
+            `You need the Timeout Members permission to enable the “Timeout Too” option.`);
         need(hasPermission(BigInt(appPermissions ?? "0"), PermissionFlagsBits.ModerateMembers),
-            `I need the Timeout Members permission to enable the “Timeout First” experiment.`);
+            `I need the Timeout Members permission to enable the “Timeout Too” option.`);
     }
 
     if (config.experiments.includes("no-dm") && config.experiments.includes("reinvite")) {
-        issue(`“No DM” and “Reinvite” experiments can’t work together so they are mutually exclusive.`);
+        issue(`“Reinvite” requires the “DM Member” option to be enabled.`);
     }
     if (config.experiments.includes("forward-message") && config.experiments.includes("ensure-msg-delete")) {
-        issue(`“Forward Message” and “Ensure Message Delete” experiments can’t work together so they are mutually exclusive.`);
+        issue(`“Forward Message” and “Ensure Message Delete” options can’t work together so they are mutually exclusive.`);
     }
     if (config.experiments.includes("forward-message") && !config.log_channel_id) {
-        issue(`“Forward Message” experiment requires a log channel to be set.`);
+        issue(`“Forward Message” option requires a log channel to be set.`);
     }
 
     return errors;

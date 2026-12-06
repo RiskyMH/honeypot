@@ -27,22 +27,32 @@ Spammers and compromised accounts often target all channels at once, especially 
 
 > *"The bot that shouldn't need to exist"* - someone, probably
 
-### Experiments
+### Extra Choices
 
-Options you can enable to avoid the bots better [**ⓘ**](https://honeypot.riskymh.dev/docs/configuration#experiments)
+General options to enhance member experience [**ⓘ**](https://honeypot.riskymh.dev/docs/configuration#options)
 
-1. 💡 **Forward Message:** Send the incriminating message to the log channel.
+1. **Forward Message:** Send the incriminating message to the log channel.
 2. **Reinvite:** In DM message include a link to be able to rejoin
-4. **No Warning Msg:** Don’t include a warning message in the #honeypot channel
-5. **No DM:** Don’t DM the user that they triggered the honeypot
-6. **Channel Warmer:** Keep the honeypot channel active (every day)
-7. **Random Channel Name:** Randomize the honeypot channel name (every day)
-8. **Random Channel Name (chaos):** Randomize the honeypot channel name with random characters (every day)
-9. ⚙️ **Recreate Channel:** Remake the honeypot channel (every day)
-10. **Timeout First:** Before banning/kicking, timeout user for 1hr (will persist when they rejoin)
-11. 💡 **Only More Recent Delete:** Instead of deleting last 1hr, only do 15min
-12. 💡 **Many Honeypots:** Create multiple honeypot channels to increase chances of usage
-13. ⚙️ **Ensure Message Deletion:** Search & delete leftover messages from moderated users 2 min after moderation
+3. **Timeout Too:** Before banning/kicking, timeout user for 1hr (will persist when they rejoin)
+4. ☑️ **Warning Message:** Include a warning message in the #honeypot channel
+5. ☑️ **DM Member:** Send a DM to the user that they triggered the honeypot
+
+<sub>
+
+**Legend:** ☑️ default enabled · all are recommended features 
+
+</sub>
+<br />
+
+Experiments you can enable to avoid the bots better [**ⓘ**](https://honeypot.riskymh.dev/docs/configuration#experiments)
+
+1. 💡 **Only More Recent Delete:** Instead of deleting last 1hr, only do 15min
+2. **Channel Warmer:** Keep the honeypot channel active (every day)
+3. **Random Channel Name:** Randomize the honeypot channel name (every day)
+4. **Random Channel Name (chaos):** Randomize the honeypot channel name with random characters (every day)
+5. ⚙️ **Recreate Channel:** Remake the honeypot channel (every day)
+6. 💡 **Many Honeypots:** Create multiple honeypot channels to increase chances of usage
+7. ⚙️ **Ensure Message Deletion:** Search & delete leftover messages from moderated users 2 min after moderation
 
 <sub>
 
