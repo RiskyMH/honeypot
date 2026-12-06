@@ -93,7 +93,7 @@ services:
          condition: any
 
    discord-ws:
-     image: ghcr.io/riskymh/discord-proxy-ws:b1c2d7a # pin specific commit
+     image: ghcr.io/riskymh/discord-proxy-ws:3c9743a # pin specific commit
      restart: unless-stopped
      init: true
      ports:
@@ -126,7 +126,7 @@ services:
         hard: 65536
 
    discord-proxy-http:
-    image: ghcr.io/riskymh/discord-proxy-http:b1c2d7a # pin specific commit
+    image: ghcr.io/riskymh/discord-proxy-http:3c9743a # pin specific commit
     restart: unless-stopped
     init: true
     ports:
