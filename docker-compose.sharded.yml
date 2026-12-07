@@ -93,7 +93,7 @@ services:
          condition: any
 
    discord-ws:
-     image: ghcr.io/riskymh/discord-proxy-ws:3c9743a # pin specific commit
+     image: ghcr.io/riskymh/discord-proxy-ws:bc8326e # pin specific commit
      restart: unless-stopped
      init: true
      ports:
@@ -126,7 +126,7 @@ services:
         hard: 65536
 
    discord-proxy-http:
-    image: ghcr.io/riskymh/discord-proxy-http:3c9743a # pin specific commit
+    image: ghcr.io/riskymh/discord-proxy-http:bc8326e # pin specific commit
     restart: unless-stopped
     init: true
     ports:
@@ -137,6 +137,7 @@ services:
       HTTP_REQUEST_TIMEOUT_MS: 60000 # 60sec
     volumes:
       - discord-sockets:/run/discord
+    stop_grace_period: 10m
     deploy:
       resources:
         limits:
