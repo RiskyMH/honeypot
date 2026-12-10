@@ -411,27 +411,28 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                     msg_id: msgIds.get(id) ?? null,
                 })));
                 if (inviteCode) await db.setReinvite(guildId, inviteCode);
-
-
-                // best to be 100% accurate (ie edit from at right time where there is technically another channel chosen)
-                const allChannels = await db.getChannels(guildId);
-                await interactionReply({
-                    content: `Honeypot config updated!\n`
-                        + `-# - Channels: ${allChannels.map(c => `<#${c.channel_id}>`).join(", ")}\n`
-                        + `-# - Log Channel: ${newConfig.log_channel_id ? `<#${newConfig.log_channel_id}>` : '*(Not set)*'}\n`
-                        + `-# - Action: **${newConfig.action}**\n`
-                        + (newConfig.experiments.length > 0 ?
-                            `-# - Options: ${newConfig.experiments.map(e => `\`${e}\``).join(", ")}` : ''),
-                    allowed_mentions: {},
-                });
                 for (const id of selectedChannelIds) errorfulChannels.delete(id);
-
                 if (gateway) {
-                    const honeypotChannels = allChannels.map(c => c.channel_id);
-                    void gateway.setSubscribedMessageChannelCache(guildId, honeypotChannels.length > 0 ? honeypotChannels : null)
+                    void gateway.setSubscribedMessageChannelCache(guildId, selectedChannelIds.length > 0 ? selectedChannelIds : null)
                         .catch((err) => console.error("WATCHED filter update failed:", err));
                     // normal channel subscribed is lower
                 }
+
+                try {
+                    await interactionReply({
+                        content: `Honeypot config updated!\n`
+                            + `-# - Channels: ${selectedChannelIds.map(c => `<#${c}>`).join(", ")}\n`
+                            + `-# - Log Channel: ${newConfig.log_channel_id ? `<#${newConfig.log_channel_id}>` : '*(Not set)*'}\n`
+                            + `-# - Action: **${newConfig.action}**\n`
+                            + (newConfig.experiments.length > 0 ?
+                                `-# - Options: ${newConfig.experiments.map(e => `\`${e}\``).join(", ")}` : ''),
+                        allowed_mentions: {},
+                    });
+                } catch (err) {
+                    console.error(`Error sending interaction reply for honeypot config update: ${err}`);
+                    // this can error if discord gives us an invalid token, but thats no excuse to finish what we started
+                }
+
 
                 // clean up old warning messages from channels that were removed
                 for (const ch of removedChannels) {
