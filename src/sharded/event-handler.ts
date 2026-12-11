@@ -1,7 +1,7 @@
 import { GatewayDispatchEvents, GatewayIntentBits, type GatewayDispatchPayload } from "discord-api-types/v10";
 import eventHandlers from "../events/events";
 import { API } from "@discordjs/core/http-only";
-import { createRest } from "../utils/nirn-rest";
+import { createRest } from "../utils/discord-proxy-http";
 import { connectReconnectable, parseWsSocket, type ReconnectableWs, type WsBot } from "../utils/discord-proxy-ws";
 import initialPresence from "../utils/initial-presence";
 import * as db from "../utils/db";

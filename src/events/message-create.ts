@@ -122,6 +122,7 @@ const onMessage = async (
             : await executeAction(api, guildId, userId, config, preActionAbort);
 
         if (!failed && !permissionSkip) {
+            // this can fail if race condition, but everything below does inherently need server presense so good to early error
             await db.logModerateEvent(guildId, userId, matchedChannel.channel_id);
             redis?.publish("moderate_event", "+1");
 
@@ -329,8 +330,14 @@ async function maybeForwardMessage(api: API | API2, guildId: string, channelId: 
             console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
         } else if (discordApiError && (discordApiError.code === RESTJSONErrorCodes.MissingAccess || discordApiError.code === RESTJSONErrorCodes.MissingPermissions)) {
             console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
-        } else if (err instanceof HTTPError && (err.status === 403)) {
+            errorfulChannels.add(channelId);
+            reduceSetSize(errorfulChannels, 75);
+        } else if (err instanceof HTTPError && (err.status === 403 || err.status === 429)) {
             console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
+        } else if (discordApiError && (discordApiError.code === 30070 /* Maximum message forwards reached */)) {
+            console.log(styleText("dim", `Failed to forward message to log channel: ${err}`));
+            // maybe in future don't try to forward, but discord doesn't want us to hardcode ratelimits
+            // but this is apparently per bot global and is on normal send message, so it is hard for them to communicate it well.
         } else {
             console.log(`Failed to forward message to log channel: ${err}`);
         }

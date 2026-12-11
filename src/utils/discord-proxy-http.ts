@@ -12,9 +12,9 @@ import {
 } from "@discordjs/rest";
 
 /**
- * Options for {@link NirnRest} / {@link createRest}.
+ * Options for {@link ProxyRest} / {@link createRest}.
  */
-export interface NirnRestOptions extends Partial<RESTOptions> {
+export interface ProxyRestOptions extends Partial<RESTOptions> {
     /**
      * Base URL of the proxy instance, e.g. `http://discord-proxy-http:3000`.
      * Also accepts a **unix socket path** (e.g. `/run/discord/http.sock`, or
@@ -60,9 +60,8 @@ class DiscordAPIError extends DiscordAPIError_ {
     }
 }
 class HTTPError extends HTTPError_ {
-    override get name() {
-        return "HTTPError";
-    }
+    // @ts-expect-error TS doesn't like our overriding
+    override name = "HTTPError";
 }
 
 /**
@@ -72,9 +71,9 @@ class HTTPError extends HTTPError_ {
  * Supports [nirn-proxy](https://github.com/davfsa/nirn-proxy) **and**
  * [discord-proxy-http](https://github.com/RiskyMH/discord-proxy) (`http/`
  * crate) — both are transparent passthroughs
- * (`discord.com/api/v10/<route>` -> `<proxy>/api/v10/<route>`), and riskymh
- * honour `x-reject-on-ratelimit`. discord-proxy-http additionally supports a
- * Unix socket — pass its path as `proxyUrl`.
+ * (`discord.com/api/v10/<route>` -> `<proxy>/api/v10/<route>`). 
+ * discord-proxy-http additionally supports Unix socket 
+ * — pass its path as `proxyUrl`, and also a `x-reject-on-ratelimit` header.
  *
  * It extends `REST`, so it satisfies the `rest: REST` parameter that
  * `@discordjs/core/http-only`'s `API` (and `Client`) expect — no call-site type
@@ -90,9 +89,7 @@ class HTTPError extends HTTPError_ {
  * Error semantics match `@discordjs/rest` so existing
  * `instanceof DiscordAPIError` checks keep working.
  */
-export class NirnRest extends REST {
-    readonly proxyUrl: string;
-
+export class ProxyRest extends REST {
     constructor(token: string, proxyUrl: string, options: Partial<RESTOptions> = {}) {
         // transparent proxy: discord.com/api/v10/<route> -> <proxy>/api/v10/<route> (+ unix socket)
         const { unix, base } = parseProxyAddress(proxyUrl);
@@ -106,7 +103,6 @@ export class NirnRest extends REST {
                 return fetch(url, { ...init, unix, timeout: 30 * 60 * 1000 });
             },
         });
-        this.proxyUrl = base;
         this.setToken(token);
     }
 
@@ -181,11 +177,11 @@ export class NirnRest extends REST {
  * path for discord-proxy-http. The return type is `REST`, so it plugs straight
  * into `new API(rest)` / `new Client({ rest, ... })`.
  */
-export function createRest(token: string, options: NirnRestOptions = {}): REST {
+export function createRest(token: string, options: ProxyRestOptions = {}): REST {
     const { proxyUrl, ...restOptions } = options;
     const resolved = proxyUrl ?? process.env.DISCORD_HTTP_PROXY_URL ?? process.env.NIRN_PROXY_URL ?? null;
-    if (resolved) return new NirnRest(token, resolved, restOptions);
-    console.warn("No HTTP proxy configured (DISCORD_HTTP_PROXY_URL / NIRN_PROXY_URL unset), using direct Discord API access (no proxy).");
+    if (resolved) return new ProxyRest(token, resolved, restOptions);
+    console.warn("No HTTP proxy configured (DISCORD_HTTP_PROXY_URL unset), using direct Discord API access (no proxy).");
     return new REST(restOptions).setToken(token);
 }
 
