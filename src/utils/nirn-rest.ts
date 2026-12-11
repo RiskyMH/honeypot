@@ -1,6 +1,6 @@
 import {
-    DiscordAPIError,
-    HTTPError,
+    DiscordAPIError as DiscordAPIError_,
+    HTTPError as HTTPError_,
     REST,
     parseResponse,
     type InternalRequest,
@@ -51,6 +51,18 @@ function normalizeBackoff(
 ): number | null {
     if (typeof retryBackoff === "number") return Math.max(0, retryBackoff) * 2 ** retryCount;
     return retryBackoff(route, statusCode, retryCount, body);
+}
+
+// ensure naming is right even with minification
+class DiscordAPIError extends DiscordAPIError_ {
+    override get name() {
+        return `DiscordAPIError[${this.code}]`;
+    }
+}
+class HTTPError extends HTTPError_ {
+    override get name() {
+        return "HTTPError";
+    }
 }
 
 /**

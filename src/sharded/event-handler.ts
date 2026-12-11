@@ -85,11 +85,10 @@ const listen = async () => {
 
 async function throttle() {
     if (currentlyRunning > 10_000) {
-        console.warn(`Currently running ${currentlyRunning} event handlers, waiting 100ms to hopefully not infinitely overload server...`);
-        await Bun.sleep(100);
+        console.warn(`Currently running ${currentlyRunning} event handlers, waiting 50ms to hopefully not infinitely overload server...`);
+        await Bun.sleep(50);
     } else if (currentlyRunning > 1_000) {
-        console.warn(`Currently running ${currentlyRunning} event handlers, waiting 10ms to hopefully not infinitely overload server...`);
-        await Bun.sleep(10);
+        await Bun.sleep(2);
     }
 }
 
