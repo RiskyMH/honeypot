@@ -176,10 +176,6 @@ const cron: Cron = {
                     try {
                         await Bun.sleep(1_000);
                         await channelWarmerExperiment(api, config.guild_id, channelId, webhook);
-
-                        Bun.sleep(5_000).then(() => deleteChannelWarmerMessages(api, channelId, webhook)).then(deletedCount => {
-                            if (deletedCount > 0) console.log(`Channel warmer experiment execution manually deleted ${deletedCount} messages (somehow)`);
-                        });
                     } catch (err) {
                         const discordErrorCode = err instanceof DiscordAPIError ? err.code : null;
                         if (discordErrorCode === RESTJSONErrorCodes.UnknownChannel) {

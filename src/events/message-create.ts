@@ -265,8 +265,9 @@ class SelfImposedRateLimiter {
 }
 
 const reactionRateLimiter = new SelfImposedRateLimiter([
-    { max: 50, interval: 5_000 }, // 50 reactions per 5 seconds (10 per second)
-    { max: 500, interval: 25_000 }, // 500 reactions per 25 seconds (20 per second)
+    { max: 10, interval: 1_000 },   // 10 reactions per 1 second (10 per second)
+    { max: 25, interval: 5_000 },   // 25 reactions per 5 seconds (5 per second)
+    { max: 80, interval: 20_000 },  // 80 reactions per 20 seconds (4 per second)
 ]);
 
 function emojiReactAcknowledgement(api: API | API2, channelId: string, messageId: string) {
@@ -358,6 +359,8 @@ function maybeTimeoutMember(api: API | API2, guildId: string, userId: string, co
                 console.log(styleText("dim", `Failed to timeout user before ${config.action}: ${err}`));
             } else if (`${err}` === "AbortError: The operation was aborted." || `${err}` === "Error: Request aborted manually") {
                 console.log(styleText("dim", `Failed to timeout user before ${config.action}: ${err}`));
+            } else if (err instanceof HTTPError && (err.status === 403 || err.status === 429)) {
+                console.log(styleText("dim", `Failed to timeout user before ${config.action}: ${err}`));
             } else {
                 console.log(`Failed to timeout user before ${config.action}: ${err}`);
             }
@@ -424,6 +427,8 @@ async function maybeDmMember(
             console.log(styleText("dim", `Failed to send DM to user: ${err}`));
             errorfulChannels.add(channelId);
             reduceSetSize(errorfulChannels, 75);
+        } else if (err instanceof HTTPError && (err.status === 403 || err.status === 429)) {
+            console.log(styleText("dim", `Failed to send DM to user: ${err}`));
         } else {
             console.log(`Failed to send DM to user: ${err}`)
         }
