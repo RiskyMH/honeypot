@@ -49,7 +49,17 @@ interface Migration {
   up: (tx: SQL) => Promise<void>;
 }
 
-const autoincrementSyntax = db.options.adapter === "sqlite" ? db`AUTOINCREMENT` : db.options.adapter === "postgres" ? db`GENERATED ALWAYS AS IDENTITY` : db`AUTO_INCREMENT`
+const adapter = db.options.adapter;
+const isSqlite = adapter === "sqlite";
+const isPostgres = adapter === "postgres";
+const isMysql = adapter === "mysql" || adapter === "mariadb";
+if (!isSqlite && !isPostgres && !isMysql) {
+  console.warn(`[db] Unsupported database adapter: ${adapter}. This may cause issues.`);
+}
+
+const autoincrementSyntax = isSqlite ? db`AUTOINCREMENT` : isPostgres ? db`GENERATED ALWAYS AS IDENTITY` : db`AUTO_INCREMENT`;
+const timestampType = db.unsafe(isPostgres ? "TIMESTAMP" : "DATETIME");
+const stringCastType = db.unsafe(isMysql ? "CHAR" : "VARCHAR");
 
 const migrations: Migration[] = [
   {
@@ -60,70 +70,71 @@ const migrations: Migration[] = [
 CREATE TABLE IF NOT EXISTS honeypot_config (
   guild_id BIGINT PRIMARY KEY,
   log_channel_id BIGINT,
-  action TEXT NOT NULL DEFAULT 'softban',
+  action VARCHAR(16) NOT NULL DEFAULT 'softban',
   experiments VARCHAR(255) DEFAULT '[]' -- json array of strings
-);
-
+)`;
+      await tx`
 CREATE TABLE IF NOT EXISTS honeypot_channels (
   channel_id BIGINT PRIMARY KEY,
   guild_id BIGINT NOT NULL,
   msg_id BIGINT,
   FOREIGN KEY (guild_id) REFERENCES honeypot_config(guild_id) ON DELETE CASCADE
-);
-
+)`;
+      await tx`
 CREATE TABLE IF NOT EXISTS honeypot_events (
   id INTEGER PRIMARY KEY ${autoincrementSyntax},
   guild_id BIGINT NOT NULL,
   user_id BIGINT NOT NULL,
   channel_id BIGINT,
-  timestamp DATETIME DEFAULT CURRENT_TIMESTAMP, -- (unix number in later migrations)
+  timestamp ${timestampType} DEFAULT CURRENT_TIMESTAMP, -- (unix number in later migrations)
   FOREIGN KEY (guild_id) REFERENCES honeypot_config(guild_id) ON DELETE CASCADE,
   FOREIGN KEY (channel_id) REFERENCES honeypot_channels(channel_id) ON DELETE SET NULL
-);
-
+)`;
+      await tx`
 CREATE TABLE IF NOT EXISTS honeypot_messages (
   guild_id BIGINT PRIMARY KEY,
   warning_message TEXT,
   dm_message TEXT,
   log_message TEXT,
   FOREIGN KEY (guild_id) REFERENCES honeypot_config(guild_id) ON DELETE CASCADE
-);
-
+)`;
+      await tx`
 CREATE TABLE IF NOT EXISTS honeypot_reinvite (
   guild_id BIGINT PRIMARY KEY,
   invite TEXT,
   FOREIGN KEY (guild_id) REFERENCES honeypot_config(guild_id) ON DELETE CASCADE
-);
+)`;
 
-CREATE INDEX IF NOT EXISTS idx_honeypot_channels_guild_id ON honeypot_channels(guild_id);
-CREATE INDEX IF NOT EXISTS idx_honeypot_events_user_id ON honeypot_events(user_id);
-CREATE INDEX IF NOT EXISTS idx_honeypot_events_channel_id ON honeypot_events(guild_id, channel_id);
-CREATE INDEX IF NOT EXISTS idx_honeypot_events_stats ON honeypot_events(timestamp, guild_id);
-`;
+      await createIndex(tx, "idx_honeypot_channels_guild_id", "honeypot_channels", "guild_id");
+      await createIndex(tx, "idx_honeypot_events_user_id", "honeypot_events", "user_id");
+      await createIndex(tx, "idx_honeypot_events_channel_id", "honeypot_events", "guild_id, channel_id");
+      await createIndex(tx, "idx_honeypot_events_stats", "honeypot_events", "timestamp, guild_id");
     },
   },
   {
     version: 4,
     name: "unix timestamps",
     up: async (tx) => {
-      await tx`DROP INDEX IF EXISTS idx_honeypot_events_stats`;
-      if (db.options.adapter === "sqlite") {
+      await dropIndex(tx, "idx_honeypot_events_stats", "honeypot_events");
+      if (isSqlite) {
         await tx`ALTER TABLE honeypot_events ADD COLUMN timestamp_new BIGINT DEFAULT 0`;
         await tx`UPDATE honeypot_events SET timestamp_new = CAST(strftime('%s', timestamp) AS BIGINT)`;
         await tx`ALTER TABLE honeypot_events DROP COLUMN timestamp`;
         await tx`ALTER TABLE honeypot_events RENAME COLUMN timestamp_new TO timestamp`;
-      } else if (db.options.adapter === "postgres") {
+      } else if (isPostgres) {
+        await tx`ALTER TABLE honeypot_events ALTER COLUMN timestamp DROP DEFAULT`;
         await tx`ALTER TABLE honeypot_events ALTER COLUMN timestamp TYPE BIGINT USING (EXTRACT(EPOCH FROM timestamp))::bigint`;
-      } else if (db.options.adapter === "mysql" || db.options.adapter === "mariadb") {
+        await tx`ALTER TABLE honeypot_events ALTER COLUMN timestamp SET DEFAULT (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP)::bigint)`;
+      } else if (isMysql) {
         await tx`ALTER TABLE honeypot_events ADD COLUMN timestamp_new BIGINT DEFAULT 0`;
         await tx`UPDATE honeypot_events SET timestamp_new = UNIX_TIMESTAMP(timestamp)`;
         await tx`ALTER TABLE honeypot_events DROP COLUMN timestamp`;
         await tx`ALTER TABLE honeypot_events CHANGE COLUMN timestamp_new timestamp BIGINT DEFAULT (UNIX_TIMESTAMP())`;
       } else {
-        throw new Error(`Unsupported database adapter: ${db.options.adapter}`);
+        throw new Error(`Unsupported database adapter: ${adapter}`);
       }
-      await tx`CREATE INDEX IF NOT EXISTS idx_honeypot_events_global_timeline ON honeypot_events(timestamp, guild_id)`;
-      await tx`CREATE INDEX IF NOT EXISTS idx_honeypot_events_guild_stats ON honeypot_events(guild_id, timestamp)`;
+      await createIndex(tx, "idx_honeypot_events_global_timeline", "honeypot_events", "timestamp, guild_id");
+      await createIndex(tx, "idx_honeypot_events_guild_stats", "honeypot_events", "guild_id, timestamp");
     }
   },
   {
@@ -138,15 +149,14 @@ CREATE TABLE IF NOT EXISTS honeypot_webhooks (
   token TEXT NOT NULL,
   threads TEXT, -- comma-separated list of thread IDs
   FOREIGN KEY (guild_id) REFERENCES honeypot_config(guild_id) ON DELETE CASCADE
-);
-CREATE INDEX IF NOT EXISTS idx_honeypot_webhooks_guild_id ON honeypot_webhooks(guild_id);
-`
+)`;
+      await createIndex(tx, "idx_honeypot_webhooks_guild_id", "honeypot_webhooks", "guild_id");
     }
   }
 ];
 
 export async function initDb() {
-  if (db.options.adapter === "sqlite") {
+  if (isSqlite) {
     try {
       await db`PRAGMA foreign_keys = ON;`;
       await db`PRAGMA journal_mode = WAL;`;
@@ -164,7 +174,7 @@ export async function initDb() {
   await db`CREATE TABLE IF NOT EXISTS _migrations (
     version INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
-    executed_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    executed_at ${timestampType} DEFAULT CURRENT_TIMESTAMP
   )`;
 
   const applied: { version: number }[] = await db`SELECT version FROM _migrations ORDER BY version ASC`.catch(() => [])
@@ -189,7 +199,7 @@ export async function initDb() {
   const latestMigration = migrations[migrations.length - 1];
   const latestAppliedMigration = appliedSet.size > 0 ? Math.max(...applied.map(r => Number(r.version))) : null;
   if (appliedSet.size > 0 && latestAppliedMigration! < (latestMigration?.version || 0)) {
-    if (db.options.adapter === "sqlite") await db`VACUUM;`.catch(() => { });
+    if (isSqlite) await db`VACUUM;`.catch(() => { });
     console.log(`[db migrate] All migrations applied successfully`);
   }
 }
@@ -204,25 +214,25 @@ function parseConfigRow(row: any): HoneypotConfig {
 }
 
 export async function getConfig(guild_id: string): Promise<HoneypotConfig | null> {
-  const [row] = await db`SELECT CAST(guild_id AS VARCHAR(20)) AS guild_id, CAST(log_channel_id AS VARCHAR(20)) AS log_channel_id, action, experiments FROM honeypot_config WHERE guild_id = ${guild_id}`;
+  const [row] = await db`SELECT CAST(guild_id AS ${stringCastType}) AS guild_id, CAST(log_channel_id AS ${stringCastType}) AS log_channel_id, action, experiments FROM honeypot_config WHERE guild_id = ${guild_id}`;
   if (!row) return null;
   return parseConfigRow(row);
 }
 
 export async function getChannels(guild_id: string): Promise<Omit<HoneypotChannel, 'guild_id'>[]> {
-  const rows = await db`SELECT CAST(channel_id AS VARCHAR(20)) AS channel_id, CAST(msg_id AS VARCHAR(20)) AS msg_id FROM honeypot_channels WHERE guild_id = ${guild_id} ORDER BY channel_id`;
+  const rows = await db`SELECT CAST(channel_id AS ${stringCastType}) AS channel_id, CAST(msg_id AS ${stringCastType}) AS msg_id FROM honeypot_channels WHERE guild_id = ${guild_id} ORDER BY channel_id`;
   return rows.map((r: any) => ({ channel_id: r.channel_id.toString(), msg_id: r.msg_id?.toString() ?? null }));
 }
 
 export async function getConfigWithChannels(guild_id: string): Promise<ConfigWithChannels | null> {
   const rows = await db`
     SELECT 
-      CAST(cfg.guild_id AS VARCHAR(20)) AS guild_id, 
-      CAST(cfg.log_channel_id AS VARCHAR(20)) AS log_channel_id, 
+      CAST(cfg.guild_id AS ${stringCastType}) AS guild_id, 
+      CAST(cfg.log_channel_id AS ${stringCastType}) AS log_channel_id, 
       cfg.action, 
       cfg.experiments,
-      CAST(ch.channel_id AS VARCHAR(20)) AS ch_channel_id, 
-      CAST(ch.msg_id AS VARCHAR(20)) AS ch_msg_id
+      CAST(ch.channel_id AS ${stringCastType}) AS ch_channel_id, 
+      CAST(ch.msg_id AS ${stringCastType}) AS ch_msg_id
     FROM honeypot_config cfg
     LEFT JOIN honeypot_channels ch ON ch.guild_id = cfg.guild_id
     WHERE cfg.guild_id = ${guild_id}
@@ -245,10 +255,7 @@ export async function setConfig(config: HoneypotConfig) {
   await db`
     INSERT INTO honeypot_config (guild_id, log_channel_id, action, experiments)
     VALUES (${config.guild_id}, ${config.log_channel_id}, ${config.action}, ${JSON.stringify(config.experiments || [])})
-    ON CONFLICT(guild_id) DO UPDATE SET
-      log_channel_id=excluded.log_channel_id,
-      action=excluded.action,
-      experiments=excluded.experiments
+    ${upsertClause(["guild_id"], ["log_channel_id", "action", "experiments"])}
   `;
 }
 
@@ -309,15 +316,14 @@ export async function setHoneypotChannels(guild_id: string, channels: { channel_
         msg_id: c.msg_id ?? null
       }))
     )}
-        ON CONFLICT(channel_id)
-        DO UPDATE SET msg_id=excluded.msg_id
+        ${upsertClause(["channel_id"], ["msg_id"])}
       `;
   });
 }
 
 export async function replaceHoneypotChannel(guild_id: string, old_channel_id: string, new_channel_id: string, msg_id?: string | null) {
   await db.begin(async (tx) => {
-    await tx`INSERT INTO honeypot_channels (channel_id, guild_id, msg_id) VALUES (${new_channel_id}, ${guild_id}, ${msg_id ?? null}) ON CONFLICT(channel_id) DO UPDATE SET msg_id=excluded.msg_id`;
+    await tx`INSERT INTO honeypot_channels (channel_id, guild_id, msg_id) VALUES (${new_channel_id}, ${guild_id}, ${msg_id ?? null}) ${upsertClause(["channel_id"], ["msg_id"])}`;
     await tx`UPDATE honeypot_events SET channel_id = ${new_channel_id} WHERE guild_id = ${guild_id} AND channel_id = ${old_channel_id}`;
     await tx`DELETE FROM honeypot_channels WHERE guild_id = ${guild_id} AND channel_id = ${old_channel_id}`;
   });
@@ -333,7 +339,7 @@ export async function getStats(): Promise<{ totalGuilds: number; totalModerated:
 
 
 export async function getGuildStats(guild_id: string): Promise<{ channel_id: string | null; moderatedCount: number; }[]> {
-  const rows = await db`SELECT CAST(channel_id AS VARCHAR(20)) AS channel_id, COUNT(*) as moderated_count FROM honeypot_events WHERE guild_id = ${guild_id} GROUP BY channel_id`;
+  const rows = await db`SELECT CAST(channel_id AS ${stringCastType}) AS channel_id, COUNT(*) as moderated_count FROM honeypot_events WHERE guild_id = ${guild_id} GROUP BY channel_id`;
   return rows.map((row: any) => ({
     channel_id: row.channel_id?.toString() || null,
     moderatedCount: Number(row.moderated_count)
@@ -357,7 +363,7 @@ export async function getUserModeratedCount(user_id: string): Promise<number> {
 }
 
 export async function getGuildsWithExperiment(experiment: HoneypotConfig["experiments"][number]): Promise<HoneypotConfig[]> {
-  const rows = await db`SELECT CAST(guild_id AS VARCHAR(20)) AS guild_id, CAST(log_channel_id AS VARCHAR(20)) AS log_channel_id, action, experiments FROM honeypot_config WHERE experiments LIKE '%' || ${experiment} || '%'`;
+  const rows = await db`SELECT CAST(guild_id AS ${stringCastType}) AS guild_id, CAST(log_channel_id AS ${stringCastType}) AS log_channel_id, action, experiments FROM honeypot_config WHERE experiments LIKE ${`%${experiment}%`}`;
   return rows.map((row: any) => parseConfigRow(row));
 }
 export async function getHoneypotMessages(guild_id: string): Promise<{ warning_message: string | null; dm_message: string | null; log_message: string | null; }> {
@@ -384,10 +390,7 @@ export async function setHoneypotMessages(guild_id: string, messages: { warning_
   await db`
     INSERT INTO honeypot_messages (guild_id, warning_message, dm_message, log_message)
     VALUES (${guild_id}, ${messages.warning_message}, ${messages.dm_message}, ${messages.log_message})
-    ON CONFLICT(guild_id) DO UPDATE SET
-      warning_message=excluded.warning_message,
-      dm_message=excluded.dm_message,
-      log_message=excluded.log_message
+    ${upsertClause(["guild_id"], ["warning_message", "dm_message", "log_message"])}
   `;
 }
 
@@ -406,8 +409,7 @@ export async function setReinvite(guild_id: string, invite: string | false) {
   await db`
     INSERT INTO honeypot_reinvite (guild_id, invite)
     VALUES (${guild_id}, ${invite})
-    ON CONFLICT(guild_id) DO UPDATE SET
-      invite=excluded.invite
+    ${upsertClause(["guild_id"], ["invite"])}
   `;
 }
 
@@ -425,21 +427,17 @@ export async function setWebhook(guild_id: string, channel_id: string, webhook_i
   await db`
     INSERT INTO honeypot_webhooks (webhook_id, guild_id, channel_id, token, threads)
     VALUES (${webhook_id}, ${guild_id}, ${channel_id}, ${token}, ${threads?.join(",") ?? null})
-    ON CONFLICT(webhook_id) DO UPDATE SET
-      guild_id=excluded.guild_id,
-      channel_id=excluded.channel_id,
-      token=excluded.token,
-      threads=excluded.threads
+    ${upsertClause(["webhook_id"], ["guild_id", "channel_id", "token", "threads"])}
   `;
 }
 
 export async function getWebhooks(guild_id: string): Promise<HoneypotWebhook[]> {
-  const rows = await db`SELECT CAST(webhook_id AS VARCHAR(20)) AS webhook_id, CAST(guild_id AS VARCHAR(20)) AS guild_id, CAST(channel_id AS VARCHAR(20)) AS channel_id, token, threads FROM honeypot_webhooks WHERE guild_id = ${guild_id}`;
+  const rows = await db`SELECT CAST(webhook_id AS ${stringCastType}) AS webhook_id, CAST(guild_id AS ${stringCastType}) AS guild_id, CAST(channel_id AS ${stringCastType}) AS channel_id, token, threads FROM honeypot_webhooks WHERE guild_id = ${guild_id}`;
   return rows.map(parseWebhookRow);
 }
 
 export async function getChannelWebhook(channel_id: string): Promise<HoneypotWebhook | null> {
-  const [row] = await db`SELECT CAST(webhook_id AS VARCHAR(20)) AS webhook_id, CAST(guild_id AS VARCHAR(20)) AS guild_id, CAST(channel_id AS VARCHAR(20)) AS channel_id, token, threads FROM honeypot_webhooks WHERE channel_id = ${channel_id} LIMIT 1`;
+  const [row] = await db`SELECT CAST(webhook_id AS ${stringCastType}) AS webhook_id, CAST(guild_id AS ${stringCastType}) AS guild_id, CAST(channel_id AS ${stringCastType}) AS channel_id, token, threads FROM honeypot_webhooks WHERE channel_id = ${channel_id} LIMIT 1`;
   if (!row) return null;
   return parseWebhookRow(row);
 }
@@ -450,9 +448,9 @@ export async function deleteWebhookByChannel(guild_id: string, channel_id: strin
 
 export async function getWatchedChannelIds(guild_id: string): Promise<string[]> {
   const rows = await db`
-    SELECT CAST(channel_id AS VARCHAR(20)) AS channel_id FROM honeypot_channels WHERE guild_id = ${guild_id}
-    UNION SELECT CAST(log_channel_id AS VARCHAR(20)) FROM honeypot_config WHERE guild_id = ${guild_id} AND log_channel_id IS NOT NULL
-    UNION SELECT CAST(channel_id AS VARCHAR(20)) FROM honeypot_webhooks WHERE guild_id = ${guild_id}
+    SELECT CAST(channel_id AS ${stringCastType}) AS channel_id FROM honeypot_channels WHERE guild_id = ${guild_id}
+    UNION SELECT CAST(log_channel_id AS ${stringCastType}) FROM honeypot_config WHERE guild_id = ${guild_id} AND log_channel_id IS NOT NULL
+    UNION SELECT CAST(channel_id AS ${stringCastType}) FROM honeypot_webhooks WHERE guild_id = ${guild_id}
   `;
   return rows.map((r: any) => r.channel_id.toString());
 }
@@ -466,7 +464,7 @@ export async function setWebhookThreads(webhook_id: string, thread_ids: string[]
 }
 
 export async function unsetWebhookThread(guild_id: string, thread_id: string) {
-  const rows = await db`SELECT CAST(webhook_id AS VARCHAR(20)) AS webhook_id, threads FROM honeypot_webhooks WHERE guild_id = ${guild_id} AND threads LIKE '%' || ${thread_id} || '%'`;
+  const rows = await db`SELECT CAST(webhook_id AS ${stringCastType}) AS webhook_id, threads FROM honeypot_webhooks WHERE guild_id = ${guild_id} AND threads LIKE ${`%${thread_id}%`}`;
   for (const row of rows) {
     const newThreads = row.threads.split(",").filter((t: string) => t !== thread_id);
     await db`UPDATE honeypot_webhooks SET threads = ${newThreads.length > 0 ? newThreads.join(",") : null} WHERE webhook_id = ${row.webhook_id}`;
@@ -496,7 +494,7 @@ export async function getFullStats(): Promise<{
         (SELECT COUNT(*) FROM honeypot_events) AS moderations
     `,
     db`
-      SELECT timestamp, CAST(guild_id AS VARCHAR(20)) AS guild_id
+      SELECT timestamp, CAST(guild_id AS ${stringCastType}) AS guild_id
       FROM honeypot_events
       WHERE timestamp >= ${fourteenDaysAgoSec}
       ORDER BY timestamp ASC;
@@ -548,4 +546,50 @@ export async function getFullStats(): Promise<{
         engagedGuilds: v.guilds.size,
       })),
   };
+}
+
+
+/// helper functions
+
+/** 
+ * @warning This function is not safe against SQL injection. Make sure to only pass trusted column names.
+*/
+function upsertClause(conflictColumns: string[], updateColumns: string[]) {
+  if (isMysql) {
+    // MySQL has no ON CONFLICT, and uses VALUES(col) instead of excluded.col 
+    return db.unsafe(`ON DUPLICATE KEY UPDATE ${updateColumns.map(c => `${c}=VALUES(${c})`).join(", ")}`);
+  }
+  return db.unsafe(`ON CONFLICT(${conflictColumns.join(", ")}) DO UPDATE SET ${updateColumns.map(c => `${c}=excluded.${c}`).join(", ")}`);
+}
+
+/** 
+ * @warning This function is not safe against SQL injection. Make sure to only pass trusted column names.
+ */
+async function createIndex(tx: SQL, name: string, table: string, columns: string) {
+  if (adapter === "mysql") {
+    // MySQL has no CREATE INDEX IF NOT EXISTS
+    try {
+      await tx.unsafe(`CREATE INDEX ${name} ON ${table}(${columns})`);
+    } catch (err: any) {
+      if (err?.errno !== 1061) throw err; // duplicate key name
+    }
+  } else {
+    await tx.unsafe(`CREATE INDEX IF NOT EXISTS ${name} ON ${table}(${columns})`);
+  }
+}
+
+/** 
+ * @warning This function is not safe against SQL injection. Make sure to only pass trusted column names.
+ */
+async function dropIndex(tx: SQL, name: string, table: string) {
+  if (isMysql) {
+    // MySQL has no DROP INDEX IF EXISTS, and MariaDB needs the table name
+    try {
+      await tx.unsafe(`ALTER TABLE ${table} DROP INDEX ${name}`);
+    } catch (err: any) {
+      if (err?.errno !== 1091) throw err; // can't drop; check that it exists
+    }
+  } else {
+    await tx.unsafe(`DROP INDEX IF EXISTS ${name}`);
+  }
 }
