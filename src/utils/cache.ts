@@ -24,9 +24,6 @@ export const getGuildInfo = async <fetch extends boolean = true>
     const cached = await redis.hget("guild_info", guildId);
     if (cached) {
       const parsed = JSON.parse(cached);
-      // old format just return as is
-      if ('name' in parsed) return parsed;
-
       return {
         name: parsed.n,
         ownerId: parsed.o ? base64ToSlowflake(parsed.o).toString() : "",
@@ -41,8 +38,7 @@ export const getGuildInfo = async <fetch extends boolean = true>
   if (signal === "no-fetch") return null as any;
 
   const guild = await api.guilds.get(guildId, undefined, { signal });
-  const info = setGuildInfoCache(guildId, guild, redis);
-  return info;
+  return setGuildInfoCache(guildId, guild, redis);
 };
 
 export const setGuildInfoCache = (guildId: string, guild: APIGuild, redis?: Bun.RedisClient) => {

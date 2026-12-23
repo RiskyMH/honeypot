@@ -60,7 +60,6 @@ class DiscordAPIError extends DiscordAPIError_ {
     }
 }
 class HTTPError extends HTTPError_ {
-    // @ts-expect-error TS doesn't like our overriding
     override name = "HTTPError";
 }
 

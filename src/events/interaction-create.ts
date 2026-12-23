@@ -451,7 +451,7 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                 }
 
                 // ensure we have the webhooks for channel warmer experiment (and soon for log channel too)
-                let webhooks = await db.getWebhooks(guildId);
+                const webhooks = await db.getWebhooks(guildId);
                 if (newConfig.experiments.includes("channel-warmer") /*|| newConfig.log_channel_id*/) {
                     const needWebhook = new Set<string>();
                     for (const id of [...selectedChannelIds, /*newConfig.log_channel_id*/]) {

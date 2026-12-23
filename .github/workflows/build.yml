@@ -48,6 +48,24 @@ jobs:
               - src/sharded/stats-api.ts
               - src/utils/db.ts
 
+  check:
+    name: Type Check & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.x
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Type check
+        shell: bash
+        run: |
+          shopt -s globstar
+          bun check src/**/*.ts --no-follow-imports --no-script
+      - name: Test
+        run: bun test --parallel --pass-with-no-tests
+
   docker-build:
     name: Build Docker (${{ matrix.platform_suffix }})
     runs-on: ${{ matrix.runner }}
@@ -143,6 +161,7 @@ jobs:
     needs: 
       - docker-build
       - changes
+      - check
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read

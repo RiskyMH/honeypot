@@ -218,7 +218,7 @@ export function logActionMessage(user: Partial<APIUser> & { id: string }, member
 export const defaultLogActionMessage = "{{user:mention}} was {{action:text}} for triggering the honeypot in {{honeypot:channel:mention}}\n-# User ID: `{{user:id}}` • Created: {{user:created}} • Joined: {{member:joined}}";
 
 
-const imageUrlRegex = /^https:\/\/[^\s\/]+\.[a-zA-Z]{2,}\/[^\s?#]*\.(?:png|jpg|jpeg|gif|webp|avif|mp4|mov)(?:[?#][^\s]*)?$/i;
+const imageUrlRegex = /^https:\/\/[^\s/]+\.[a-zA-Z]{2,}\/[^\s?#]*\.(?:png|jpg|jpeg|gif|webp|avif|mp4|mov)(?:[?#][^\s]*)?$/i;
 function extractPossibleImages(text: string): { text: string | null, imageUrls: string[] | null } {
   if (!text) return { text: null, imageUrls: null };
   const lines = text.split("\n");
