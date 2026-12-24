@@ -47,7 +47,7 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                     HAS_MESSAGE_INTENT && { label: "Forward Message", value: "forward-message", description: "Forward the triggered message to the log channel", default: config.experiments.includes("forward-message") },
                     { label: "Reinvite", value: "reinvite", description: "In the DM message, give an invite code to rejoin", default: config.experiments.includes("reinvite") },
                     { label: "Timeout Too", value: "timeout-first", description: "Timeout users (for 1hr) to limit their activity on rejoin", default: config.experiments.includes("timeout-first") },
-                    { label: "Warning Message", value: "warning-msg", description: "Send a warning message in the #honeypot channel", default: !config.experiments.includes("no-warning-msg") },
+                    { label: "Warning Embed", value: "warning-msg", description: "Send a warning message in the #honeypot channel", default: !config.experiments.includes("no-warning-msg") },
                     { label: "DM Member", value: "dm", description: "Send a DM to the user that they triggered the honeypot", default: !config.experiments.includes("no-dm") },
                 ] satisfies (APISelectMenuOption | false)[]).filter(e => !!e);
 
@@ -296,9 +296,6 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
                         }
                     }
 
-                    for (const ch of removedChannels) {
-                        if (ch.msg_id) api.channels.deleteMessage(ch.channel_id, ch.msg_id).catch(() => null);
-                    }
                 } else {
                     // they didn’t want honeypot msg, so delete old ones if exists
                     for (const channel of prevChannels) {

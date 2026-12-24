@@ -34,7 +34,7 @@ General options to enhance member experience [**ⓘ**](https://honeypot.riskymh.
 1. **Forward Message:** Send the incriminating message to the log channel.
 2. **Reinvite:** In DM message include a link to be able to rejoin
 3. **Timeout Too:** Before banning/kicking, timeout user for 1hr (will persist when they rejoin)
-4. ☑️ **Warning Message:** Include a warning message in the #honeypot channel
+4. ☑️ **Warning Embed:** Include a warning message in the #honeypot channel
 5. ☑️ **DM Member:** Send a DM to the user that they triggered the honeypot
 
 <sub>
