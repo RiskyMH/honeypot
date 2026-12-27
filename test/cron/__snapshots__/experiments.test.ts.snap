@@ -1,0 +1,829 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`experiment helpers channelWarmerExperiment sends and deletes a warmer message 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<NEW_MESSAGE_1>",
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`experiment helpers channelWarmerExperiment uses a webhook when available 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /webhooks/<WEBHOOK>/token?wait=true",
+    },
+    "DELETE /webhooks/<WEBHOOK>/token/messages/<NEW_WEBHOOK-MESSAGE_1>",
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`experiment helpers deleteChannelWarmerMessages deletes leftover warmer messages, preferring their webhook 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    "DELETE /webhooks/<WEBHOOK>/token/messages/<MSG_WARNING>",
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_INTRO>",
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`experiment helpers randomChannelNameExperiment renames a channel randomly 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "only-blank",
+      },
+      "reason": "Random channel name experiment",
+      "request": "PATCH /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`experiment helpers randomChannelNameExperiment renames a channel with chaos characters 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "q5ygtkx6rj61lhszwar",
+      },
+      "reason": "Random channel name experiment (chaos edition)",
+      "request": "PATCH /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron shard scheduling runs for guilds on the current shard 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<NEW_MESSAGE_1>",
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getWebhooks("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron shard scheduling skips guilds on another shard 1`] = `
+{
+  "api": [],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron channel warmer cleans up a deleted channel after a warmer failure 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getWebhooks("<GUILD>")",
+    "unsetHoneypotChannel("<GUILD>", "<HONEYPOT>")",
+    "deleteWebhookByChannel("<GUILD>", "<HONEYPOT>")",
+  ],
+  "logs": [
+    "log: Channel warmer experiment execution failed: DiscordAPIError[10003]: Discord API error",
+  ],
+}
+`;
+
+exports[`experiment cron channel warmer deletes a webhook that no longer exists 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /webhooks/<WEBHOOK>/token?wait=true",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getWebhooks("<GUILD>")",
+    "deleteWebhook("<WEBHOOK>")",
+  ],
+  "logs": [
+    "log: Channel warmer experiment execution failed: DiscordAPIError[10015]: Discord API error",
+  ],
+}
+`;
+
+exports[`experiment cron channel warmer tells the log channel when it lacks access 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "⚠️ There was a problem sending a message to the <#<HONEYPOT>> channel for the "Channel Warmer" experiment. Please check my permissions.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getWebhooks("<GUILD>")",
+  ],
+  "logs": [
+    "log: Channel warmer experiment execution failed: DiscordAPIError[50001]: Discord API error",
+    "log: Failed to send failed message for channel warmer experiment: DiscordAPIError[50001]: Discord API error",
+  ],
+}
+`;
+
+exports[`experiment cron channel warmer cleans up leftovers after a timeout 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getWebhooks("<GUILD>")",
+  ],
+  "logs": [
+    "log: Channel warmer experiment execution failed: Error: TimeoutError: The operation timed out.",
+  ],
+}
+`;
+
+exports[`experiment cron channel recreate recreates the honeypot channel 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "honeypot",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "reason": "Channel recreate experiment (replaced with new channel)",
+      "request": "DELETE /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "replaceHoneypotChannel("<GUILD>", "<HONEYPOT>", "<NEW_CHANNEL_1>", "<NEW_MESSAGE_1>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron channel recreate does not delete the old channel when creating its replacement fails 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "honeypot",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "⚠️ There was a problem recreating the <#<HONEYPOT>> channel for the "Channel Recreate" experiment. Please check my permissions - A common issue is permission overwrites that the bot may not have to create itself as a member.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Channel recreate experiment execution failed: HTTPError",
+  ],
+}
+`;
+
+exports[`experiment cron channel recreate recreates without a warning message when disabled 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "honeypot",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "New honeypot channel! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    "DELETE /channels/<NEW_CHANNEL_1>/messages/<NEW_MESSAGE_1>",
+    {
+      "reason": "Channel recreate experiment (replaced with new channel)",
+      "request": "DELETE /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "replaceHoneypotChannel("<GUILD>", "<HONEYPOT>", "<NEW_CHANNEL_1>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron channel recreate keeps going when the old channel is already gone 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "honeypot",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "reason": "Channel recreate experiment (replaced with new channel)",
+      "request": "DELETE /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "replaceHoneypotChannel("<GUILD>", "<HONEYPOT>", "<NEW_CHANNEL_1>", "<NEW_MESSAGE_1>")",
+  ],
+  "logs": [
+    "log: Error occurred while deleting channel (recreate experiment): DiscordAPIError[10003]: Discord API error",
+  ],
+}
+`;
+
+exports[`experiment cron channel recreate notifies the old channel when it could not be deleted 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "honeypot",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "reason": "Channel recreate experiment (replaced with new channel)",
+      "request": "DELETE /channels/<HONEYPOT>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "⚠️ This channel was supposed to be deleted and replaced with <#<NEW_CHANNEL_1>> for the "Channel Recreate" experiment, but I was unable to delete it. This is no longer a watched honeypot channel.",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "replaceHoneypotChannel("<GUILD>", "<HONEYPOT>", "<NEW_CHANNEL_1>", "<NEW_MESSAGE_1>")",
+  ],
+  "logs": [
+    "log: Error occurred while deleting channel (recreate experiment): HTTPError",
+  ],
+}
+`;
+
+exports[`experiment cron channel recreate recreates with a chaos name 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "q5ygtkx6rj61lhszwar",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "reason": "Channel recreate experiment (replaced with new channel)",
+      "request": "DELETE /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "replaceHoneypotChannel("<GUILD>", "<HONEYPOT>", "<NEW_CHANNEL_1>", "<NEW_MESSAGE_1>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron channel recreate keeps the new channel when the new warning message fails 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "guild_id": "<GUILD>",
+        "id": "<HONEYPOT>",
+        "name": "honeypot",
+        "type": 0,
+      },
+      "reason": "Channel recreate experiment",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "reason": "Channel recreate experiment (replaced with new channel)",
+      "request": "DELETE /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "replaceHoneypotChannel("<GUILD>", "<HONEYPOT>", "<NEW_CHANNEL_1>", null)",
+  ],
+  "logs": [
+    "log: Error occurred while sending warning message in recreated channel: HTTPError",
+  ],
+}
+`;
+
+exports[`experiment cron channel recreate reports a failed recreate 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "⚠️ There was a problem recreating the <#<HONEYPOT>> channel for the "Channel Recreate" experiment. Please check my permissions - A common issue is permission overwrites that the bot may not have to create itself as a member.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "unsetHoneypotChannel("<GUILD>", "<HONEYPOT>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron random channel name drops a channel that no longer exists after a rename failure 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "only-blank",
+      },
+      "reason": "Random channel name experiment",
+      "request": "PATCH /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "unsetHoneypotChannel("<GUILD>", "<HONEYPOT>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`experiment cron random channel name unsets a log channel that no longer exists 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "only-blank",
+      },
+      "reason": "Random channel name experiment",
+      "request": "PATCH /channels/<HONEYPOT>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "⚠️ There was a problem updating the <#<HONEYPOT>> channel for the "Random Channel Name" experiment. Please check my permissions.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+  ],
+  "db": [
+    "getGuildsWithExperiment("channel-warmer")",
+    "getGuildsWithExperiment("random-channel-name")",
+    "getGuildsWithExperiment("recreate-channel")",
+    "getChannels("<GUILD>")",
+    "unsetLogChannel("<GUILD>", "<LOG>")",
+  ],
+  "logs": [
+    "log: Random channel name experiment execution failed: DiscordAPIError[50001]: Discord API error",
+    "log: Failed to send failed message for random channel name experiment: DiscordAPIError[10003]: Discord API error",
+  ],
+}
+`;

@@ -1,0 +1,93 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`channel-delete ignores channels without a guild 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`channel-delete removes the deleted honeypot channel 1`] = `
+{
+  "api": [],
+  "db": [
+    "unsetHoneypotChannel("<GUILD>", "<HONEYPOT>")",
+    "unsetLogChannel("<GUILD>", "<HONEYPOT>")",
+    "deleteWebhookByChannel("<GUILD>", "<HONEYPOT>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`channel-delete clears the log channel and webhook when the log channel is deleted 1`] = `
+{
+  "api": [],
+  "db": [
+    "unsetHoneypotChannel("<GUILD>", "<LOG>")",
+    "unsetLogChannel("<GUILD>", "<LOG>")",
+    "deleteWebhookByChannel("<GUILD>", "<LOG>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`channel-delete updates the ws proxy subscriptions 1`] = `
+[
+  "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT2>",
+  "<APP> WATCHED CHANNELS SET <GUILD> <LOG>,<HONEYPOT2>",
+]
+`;
+
+exports[`thread-delete removes the thread from the webhook cache 1`] = `
+{
+  "api": [],
+  "db": [
+    "unsetHoneypotChannel("<GUILD>", "<THREAD>")",
+    "unsetLogChannel("<GUILD>", "<THREAD>")",
+    "unsetWebhookThread("<GUILD>", "<THREAD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-delete unsets the deleted warning message 1`] = `
+{
+  "api": [],
+  "db": [
+    "unsetHoneypotMsg("<GUILD>", "<MSG_WARNING>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-delete refreshes the ws subscription when the channel is not a honeypot 1`] = `
+[
+  "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>,<HONEYPOT2>",
+]
+`;
+
+exports[`message-delete-bulk unsets all deleted warning messages 1`] = `
+{
+  "api": [],
+  "db": [
+    "unsetHoneypotMsgs("<GUILD>", ["<MSG_WARNING>","<MSG_INTRO>"])",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-delete deletes config and subscriptions when the bot leaves 1`] = `
+[
+  "<APP> WATCHED MESSAGE_CHANNELS DEL <GUILD>",
+  "<APP> WATCHED CHANNELS DEL <GUILD>",
+]
+`;
+
+exports[`guild-update refreshes the guild info cache 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;

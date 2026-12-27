@@ -11,7 +11,7 @@ import type { HoneypotConfig, HoneypotWebhook } from "../utils/db";
 import { honeypotWarningMessage } from "../utils/messages";
 
 // Cron fires at :01, :16, :31, :46 UTC — map wall-clock to most recent past slot.
-function currentShardUTC(now = new Date()): number {
+export function currentShardUTC(now = new Date()): number {
     const h = now.getUTCHours();
     const m = now.getUTCMinutes();
     const schedule = [1, 16, 31, 46];
@@ -154,7 +154,7 @@ const randomSort = <T>(arr: T[]): T[] => {
     return arr;
 }
 
-const TOTAL_SHARDS = 96;
+export const TOTAL_SHARDS = 96;
 
 const cron: Cron = {
     name: "Experiment Runner",

@@ -1,0 +1,1120 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`guild-create ignores unavailable guilds 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`guild-create returns early when the guild already has config 1`] = `
+{
+  "api": [],
+  "db": [
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create sets up a new guild with an existing honeypot channel 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    "GET /guilds/<GUILD>/members/<APP>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getConfig("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create sets up a new guild with an existing honeypot channel 2`] = `
+[
+  "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+]
+`;
+
+exports[`guild-create creates the honeypot channel with a permission overwrite 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "honeyрot",
+        "permission_overwrites": [
+          {
+            "allow": "3072",
+            "id": "<GUILD>",
+            "type": 0,
+          },
+        ],
+        "position": 1,
+        "type": 0,
+      },
+      "reason": "Honeypot channel for bot",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    "GET /channels/<NEW_CHANNEL_1>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "body": {
+        "components": [
+          {
+            "content": 
+"## 👋 Welcome to the honeypot channel! 
+- By default, any user that sends a message in this channel will be **automatically softbanned** (banned and instantly unbanned to delete last 1hr messages)
+- You can customise this and more with the \`/honeypot\` command and the custom messages it sends with \`/honeypot-messages\`!
+- **Tips for maximum effectiveness:**
+  - Rename this channel to something unique (e.g., \`#chatting-blocked\`) so bots can’t easily guess and blacklist it, but keep it clear for real members
+  - Keep it near the top of your channel list - bots often target the first few channels
+  - Make sure the bot’s highest role is set above any self-assignable roles, so it can act on all users
+- Learn more on our [website](https://honeypot.riskymh.dev "Honeypot's website"), in the [docs](https://honeypot.riskymh.dev/docs "Honeypot's documentation"), and on our open-source [GitHub repo](https://github.com/riskymh/honeypot "Honeypot's GitHub repo")!"
+,
+            "type": 10,
+          },
+          {
+            "accessory": {
+              "custom_id": "delete_intro_message",
+              "label": "Delete message now",
+              "style": 2,
+              "type": 2,
+            },
+            "components": [
+              {
+                "content": "-# This message will delete <t:1767268950:R>",
+                "type": 10,
+              },
+            ],
+            "type": 9,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 36864,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16753920,
+            "components": [
+              {
+                "accessory": {
+                  "custom_id": "delete_intro_message",
+                  "label": "Dismiss",
+                  "style": 2,
+                  "type": 2,
+                },
+                "components": [
+                  {
+                    "content": "### \\⚠️  Some potential problems were detected:",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": 
+"
+- The bot doesn’t have permission to ban members, which means it can’t softban anyone
+- The @everyone role can’t attach files here, which means many spam bots that use attachments won’t be caught"
+,
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 36864,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    "DELETE /channels/<NEW_CHANNEL_1>/messages/<NEW_MESSAGE_2>",
+    "GET /guilds/<GUILD>/members/<APP>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<NEW_CHANNEL_1>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getConfig("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <NEW_CHANNEL_1>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create reuses the first bot message in the honeypot channel 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_INTRO>",
+    "GET /guilds/<GUILD>/roles/member-counts",
+    "GET /guilds/<GUILD>/members/<APP>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<MSG_WARNING>"}])",
+    "getConfig("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create recreates the warning message when editing it fails 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    "GET /guilds/<GUILD>/roles/member-counts",
+    "GET /guilds/<GUILD>/members/<APP>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getConfig("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create keeps config and asks the user to finish setup when channel creation fails 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "honeyрot",
+        "position": 1,
+        "type": 0,
+      },
+      "reason": "Honeypot channel for bot",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": 
+"👋 Thanks for adding the honeypot bot! Please run /honeypot to finish setup.
+-# The bot couldn’t create or send the warning message automatically."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<SYSTEM>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+  ],
+  "logs": [
+    "log: Failed to create/send honeypot message: DiscordAPIError[10003]: Discord API error",
+  ],
+}
+`;
+
+exports[`guild-create asks the user to finish setup when it lacks permissions 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "honeyрot",
+        "position": 1,
+        "type": 0,
+      },
+      "reason": "Honeypot channel for bot",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": 
+"👋 Thanks for adding the honeypot bot! Please run /honeypot to finish setup.
+-# The bot couldn’t create or send the warning message automatically."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<SYSTEM>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+  ],
+  "logs": [
+    "log: Failed to create/send honeypot message: DiscordAPIError[50013]: Discord API error",
+  ],
+}
+`;
+
+exports[`guild-create logs a generic setup failure 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "honeyрot",
+        "position": 1,
+        "type": 0,
+      },
+      "reason": "Honeypot channel for bot",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": 
+"👋 Thanks for adding the honeypot bot! Please run /honeypot to finish setup.
+-# The bot couldn’t create or send the warning message automatically."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<SYSTEM>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+  ],
+  "logs": [
+    "log: Failed to create/send honeypot message: HTTPError",
+  ],
+}
+`;
+
+exports[`guild-create cleans up the config when the bot was kicked right after joining 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    "GET /guilds/<GUILD>/members/<APP>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getConfig("<GUILD>")",
+    "deleteConfig("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED MESSAGE_CHANNELS DEL <GUILD>",
+    "<APP> WATCHED CHANNELS DEL <GUILD>",
+  ],
+  "logs": [
+    "log: Bot was shortly kicked after addition (prob anti nuke bot)",
+  ],
+  "redis": [
+    "PUBLISH "guild_count" "+1"",
+    "HDEL "guild_info" "<GUILD>"",
+    "PUBLISH "guild_count" "-1"",
+  ],
+}
+`;
+
+exports[`guild-create cleans up the config when the bot was kicked right after joining 2`] = `
+[
+  "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  "<APP> WATCHED MESSAGE_CHANNELS DEL <GUILD>",
+  "<APP> WATCHED CHANNELS DEL <GUILD>",
+]
+`;
+
+exports[`guild-create keeps the config when the member check fails for another reason 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    "GET /guilds/<GUILD>/members/<APP>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getConfig("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [
+    "log: Failed to check if guild is still available after 25 seconds: HTTPError",
+  ],
+}
+`;
+
+exports[`guild-create warns when one role holds most members 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16753920,
+            "components": [
+              {
+                "accessory": {
+                  "custom_id": "delete_intro_message",
+                  "label": "Dismiss",
+                  "style": 2,
+                  "type": 2,
+                },
+                "components": [
+                  {
+                    "content": "### \\⚠️  Some potential problems were detected:",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": 
+"
+- There is a role that’s higher than the bot’s with >65% of the members"
+,
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 36864,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create warns when the bot cannot ban members 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16753920,
+            "components": [
+              {
+                "accessory": {
+                  "custom_id": "delete_intro_message",
+                  "label": "Dismiss",
+                  "style": 2,
+                  "type": 2,
+                },
+                "components": [
+                  {
+                    "content": "### \\⚠️  Some potential problems were detected:",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": 
+"
+- The bot doesn’t have permission to ban members, which means it can’t softban anyone"
+,
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 36864,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create warns when everyone cannot attach files 1`] = `
+{
+  "api": [
+    "GET /channels/<HONEYPOT>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16753920,
+            "components": [
+              {
+                "accessory": {
+                  "custom_id": "delete_intro_message",
+                  "label": "Dismiss",
+                  "style": 2,
+                  "type": 2,
+                },
+                "components": [
+                  {
+                    "content": "### \\⚠️  Some potential problems were detected:",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": 
+"
+- The @everyone role can’t attach files here, which means many spam bots that use attachments won’t be caught"
+,
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 36864,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`guild-create still works with a channel of another type named honeypot 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "name": "honeyрot",
+        "position": 2,
+        "type": 0,
+      },
+      "reason": "Honeypot channel for bot",
+      "request": "POST /guilds/<GUILD>/channels",
+    },
+    "GET /channels/<NEW_CHANNEL_1>/messages?limit=100",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    {
+      "body": {
+        "components": [
+          {
+            "content": 
+"## 👋 Welcome to the honeypot channel! 
+- By default, any user that sends a message in this channel will be **automatically softbanned** (banned and instantly unbanned to delete last 1hr messages)
+- You can customise this and more with the \`/honeypot\` command and the custom messages it sends with \`/honeypot-messages\`!
+- **Tips for maximum effectiveness:**
+  - Rename this channel to something unique (e.g., \`#chatting-blocked\`) so bots can’t easily guess and blacklist it, but keep it clear for real members
+  - Keep it near the top of your channel list - bots often target the first few channels
+  - Make sure the bot’s highest role is set above any self-assignable roles, so it can act on all users
+- Learn more on our [website](https://honeypot.riskymh.dev "Honeypot's website"), in the [docs](https://honeypot.riskymh.dev/docs "Honeypot's documentation"), and on our open-source [GitHub repo](https://github.com/riskymh/honeypot "Honeypot's GitHub repo")!"
+,
+            "type": 10,
+          },
+          {
+            "accessory": {
+              "custom_id": "delete_intro_message",
+              "label": "Delete message now",
+              "style": 2,
+              "type": 2,
+            },
+            "components": [
+              {
+                "content": "-# This message will delete <t:1767268950:R>",
+                "type": 10,
+              },
+            ],
+            "type": 9,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 36864,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_CHANNEL_1>/messages",
+    },
+    "GET /guilds/<GUILD>/roles/member-counts",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<NEW_CHANNEL_1>","msg_id":"<NEW_MESSAGE_1>"}])",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <NEW_CHANNEL_1>",
+  ],
+  "logs": [],
+}
+`;

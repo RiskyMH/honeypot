@@ -1,0 +1,3401 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`message-create softbans a spammer, DMs them and logs the action 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create bans without unbanning 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **banned** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> ban",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "components": [
+          {
+            "accessory": {
+              "custom_id": "unban:<USER>",
+              "label": "Unban",
+              "style": 2,
+              "type": 2,
+            },
+            "components": [
+              {
+                "content": 
+"<@<USER>> was banned for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+                "type": 10,
+              },
+            ],
+            "type": 9,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **an immediate ban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Bans: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create does nothing for messages outside the honeypot channel 1`] = `
+{
+  "api": [],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create ignores DMs 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`message-create ignores bot authors when not using the ws proxy 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`message-create ignores system-ish message types 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`message-create does nothing when the guild has no config 1`] = `
+{
+  "api": [],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> 0",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create attributes slash-command messages to the invoking user 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create only reacts when the action is disabled 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create warns instead of banning an admin 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<ADMIN>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<ADMIN>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+          {
+            "content": "-# This is an example message: as an admin you can’t be kicked.",
+            "type": 10,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "roles": [],
+          "users": [
+            "<ADMIN>",
+          ],
+        },
+        "content": 
+"⚠️ User <@<ADMIN>> triggered the honeypot, but they are a **server admin** so I won't softban them.
+-# In anycase **ensure my role is higher** than people's highest role and that I have **ban members** permission so I can softban for actual cases."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create warns instead of banning the owner, falling back to the honeypot channel 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<OWNER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<OWNER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+          {
+            "content": "-# This is an example message: as an admin you can’t be kicked.",
+            "type": 10,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "roles": [],
+          "users": [
+            "<OWNER>",
+          ],
+        },
+        "content": 
+"⚠️ User <@<OWNER>> triggered the honeypot, but they are the **server owner** so I cannot softban them.
+-# In anycase **ensure my role is higher** than people's highest role and that I have **ban members** permission so I can softban for actual cases."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create logs a troubleshooting message when banning lacks permissions 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "roles": [],
+          "users": [
+            "<USER>",
+          ],
+        },
+        "components": [
+          {
+            "content": "⚠️ User <@<USER>> triggered the honeypot, but I **failed** to softban them.",
+            "type": 10,
+          },
+          {
+            "accessory": {
+              "custom_id": "troubleshoot_ban:<USER>",
+              "label": "Troubleshoot",
+              "style": 2,
+              "type": 2,
+            },
+            "components": [
+              {
+                "content": "-# Please check my permissions to **ensure my role is higher** than their highest role and that I have **ban members** permission.",
+                "type": 10,
+              },
+            ],
+            "type": 9,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to softban user: DiscordAPIError[50013]: Discord API error",
+  ],
+}
+`;
+
+exports[`message-create logs a generic failure when banning fails unexpectedly 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "roles": [],
+          "users": [
+            "<USER>",
+          ],
+        },
+        "content": 
+"⚠️ User <@<USER>> triggered the honeypot, but I **failed** to softban them.
+-# This could be due to a transient Discord issue, or something unexpected. Please check my permissions in any case."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to softban user: HTTPError",
+  ],
+}
+`;
+
+exports[`message-create treats an already-removed ban as success when unbanning 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to unban user after ban: DiscordAPIError[10026]: Discord API error",
+  ],
+}
+`;
+
+exports[`message-create warns when the unban half of a softban fails 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "roles": [],
+          "users": [
+            "<USER>",
+          ],
+        },
+        "content": 
+"⚠️ User <@<USER>> triggered the honeypot, but I failed to **fully** softban them.
+-# They may still be banned but you can manually unban them in server settings."
+,
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to unban user after ban: HTTPError",
+  ],
+}
+`;
+
+exports[`message-create honours the no-dm experiment 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create honours the no-warning-msg experiment 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create times the member out first with the timeout-first experiment 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    {
+      "body": {
+        "communication_disabled_until": "2026-01-01T13:00:00.000Z",
+      },
+      "reason": "Triggered honeypot -> timeout for 1hr before softban",
+      "request": "PATCH /guilds/<GUILD>/members/<USER>",
+    },
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create uses the shorter delete window with only-recent-delete 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 900,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create forwards the triggering message to the log channel 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    {
+      "body": {
+        "enforce_nonce": true,
+        "message_reference": {
+          "channel_id": "<HONEYPOT>",
+          "guild_id": "<GUILD>",
+          "message_id": "<MSG_TRIGGER>",
+          "type": 1,
+        },
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create sends a fallback note when it cannot read the message history to forward 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    {
+      "body": {
+        "enforce_nonce": true,
+        "message_reference": {
+          "channel_id": "<HONEYPOT>",
+          "guild_id": "<GUILD>",
+          "message_id": "<MSG_TRIGGER>",
+          "type": 1,
+        },
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Would forward https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>, but the bot doesn't have permission to Read Message History in that channel.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to forward message to log channel: DiscordAPIError[160009]: Cannot reference",
+  ],
+}
+`;
+
+exports[`message-create remembers channels that failed forwarding and skips them next time 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    {
+      "body": {
+        "enforce_nonce": true,
+        "message_reference": {
+          "channel_id": "<HONEYPOT>",
+          "guild_id": "<GUILD>",
+          "message_id": "<MSG_TRIGGER>",
+          "type": 1,
+        },
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    {
+      "body": {
+        "enforce_nonce": true,
+        "message_reference": {
+          "channel_id": "<HONEYPOT>",
+          "guild_id": "<GUILD>",
+          "message_id": "<MSG_TRIGGER>",
+          "type": 1,
+        },
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 2",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to forward message to log channel: DiscordAPIError[50001]: Missing Access",
+    "log: Skipping dm as it has previously failed for this user",
+    "log: Skipping dm as it has previously failed for this user",
+    "log: Moderated user in <n>s from message creation",
+  ],
+}
+`;
+
+exports[`message-create deletes the triggering message with ensure-msg-delete and queues it 1`] = `
+{
+  "api": [
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_TRIGGER>",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+  "redis": [
+    "HSETEX "is_moderating" "FNX" "EX" 30 "FIELDS" 1 "<GUILD>:<USER>" "true"",
+    "HGET "guild_info" "<GUILD>"",
+    "HSETEX "guild_info" "EX" 31536000 "FIELDS" 1 "<GUILD>" "{\\"n\\":\\"Test Guild\\",\\"o\\":\\"FDWow6QAAAY\\",\\"a\\":\\"FDWouOYAABE\\"}"",
+    "HGET "user_dm_channel" "<USER>"",
+    "HSETEX "user_dm_channel" "EX" 86400 "FIELDS" 1 "<USER>" "<NEW_DM_1>"",
+    "PUBLISH "moderate_event" "+1"",
+    "HDEL "is_moderating" "<GUILD>:<USER>"",
+    "SADD "ensure-msg-delete" "1767268800250:<USER>:<GUILD>"",
+  ],
+}
+`;
+
+exports[`message-create handles an already deleted triggering message 1`] = `
+{
+  "api": [
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_TRIGGER>",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Triggering message already deleted: DiscordAPIError[10008]: Discord API error",
+  ],
+}
+`;
+
+exports[`message-create skips moderation when the user is already being moderated 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+  ],
+  "logs": [
+    "log: Already moderating user, skipping...",
+  ],
+  "redis": [
+    "HSETEX "is_moderating" "FNX" "EX" 30 "FIELDS" 1 "<GUILD>:<USER>" "true"",
+    "HSETEX "is_moderating" "FNX" "EX" 30 "FIELDS" 1 "<GUILD>:<USER>" "true"",
+  ],
+}
+`;
+
+exports[`message-create reuses a cached DM channel from redis 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+  "redis": [
+    "HSETEX "user_dm_channel" "EX" 100 "FIELDS" 1 "<USER>" "<NEW_DM_1>"",
+    "HSETEX "is_moderating" "FNX" "EX" 30 "FIELDS" 1 "<GUILD>:<USER>" "true"",
+    "HGET "guild_info" "<GUILD>"",
+    "HSETEX "guild_info" "EX" 31536000 "FIELDS" 1 "<GUILD>" "{\\"n\\":\\"Test Guild\\",\\"o\\":\\"FDWow6QAAAY\\",\\"a\\":\\"FDWouOYAABE\\"}"",
+    "HGET "user_dm_channel" "<USER>"",
+    "PUBLISH "moderate_event" "+1"",
+    "HDEL "is_moderating" "<GUILD>:<USER>"",
+  ],
+}
+`;
+
+exports[`message-create continues when the DM cannot be sent 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Failed to send DM to user: DiscordAPIError[50007]: Discord API error",
+  ],
+}
+`;
+
+exports[`message-create renders custom warning, DM and log messages 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": "Custom DM for <@<USER>> in Test Guild at https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message customized by **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": "Custom log for <USER> (user_user) -> kicked",
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": "Custom warning: a softban / a softban",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create counts moderations per channel when there are many honeypots 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT2>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT2>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT2>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT2>/messages/<MSG_INTRO>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT2>")",
+    "getModeratedCount("<GUILD>", "<HONEYPOT2>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create includes the reinvite link in the DM when enabled 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **Test Guild** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                  {
+                    "content": "You can rejoin via https://discord.gg/invite123",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getReinvite("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create still moderates when fetching guild info fails 1`] = `
+{
+  "api": [
+    "PUT /channels/<HONEYPOT>/messages/<MSG_TRIGGER>/reactions/honeypot%3A<honeypot-emoji>/@me",
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "recipient_id": "<USER>",
+      },
+      "request": "POST /users/@me/channels",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "accent_color": 16766720,
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## Honeypot Triggered
+Hey <@<USER>>, you have been **kicked** from **<GUILD>** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_TRIGGER>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "content": "-# Automated message sent on behalf of **<GUILD>**. Replies are not monitored.",
+                "type": 10,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "enforce_nonce": true,
+        "flags": 32768,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<NEW_DM_1>/messages",
+    },
+    {
+      "body": {
+        "delete_message_seconds": 3600,
+      },
+      "reason": "Triggered honeypot -> softban (kick) 1/2",
+      "request": "PUT /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "reason": "Triggered honeypot -> softban (kick) 2/2",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {
+          "parse": [
+            "users",
+          ],
+        },
+        "content": 
+"<@<USER>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<USER>\` • Created: <t:1767268796:R> • Joined: <t:1764676800:R>"
+,
+        "enforce_nonce": true,
+        "flags": 4,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 1",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "logModerateEvent("<GUILD>", "<USER>", "<HONEYPOT>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`message-create never moderates the bot's own messages 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`message-create updates the ws proxy subscription for bot messages 1`] = `
+[
+  "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+]
+`;

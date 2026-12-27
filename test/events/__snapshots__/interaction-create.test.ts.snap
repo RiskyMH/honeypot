@@ -1,0 +1,3356 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`interaction-create /honeypot shows the setup modal with defaults 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "components": [
+            {
+              "component": {
+                "channel_types": [
+                  0,
+                  2,
+                ],
+                "custom_id": "honeypot_channel",
+                "max_values": 1,
+                "min_values": 1,
+                "placeholder": "Select the honeypot channel",
+                "required": true,
+                "type": 8,
+              },
+              "description": "Any message sent in this channel will cause the author to be kicked/banned from server",
+              "label": "Honeypot Channel",
+              "type": 18,
+            },
+            {
+              "component": {
+                "channel_types": [
+                  0,
+                  11,
+                  12,
+                ],
+                "custom_id": "log_channel",
+                "max_values": 1,
+                "min_values": 0,
+                "placeholder": "Select the log channel",
+                "required": false,
+                "type": 8,
+              },
+              "description": "The channel to log events (ie kicks/bans that the bot actioned)",
+              "label": "Log Channel",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_action",
+                "options": [
+                  {
+                    "default": true,
+                    "description": "Bans & unbans to delete last 1hr of messages",
+                    "label": "Softban (kick)",
+                    "value": "softban",
+                  },
+                  {
+                    "default": false,
+                    "description": "Permanently bans the user to also delete last 1hr of messages",
+                    "label": "Ban",
+                    "value": "ban",
+                  },
+                  {
+                    "default": false,
+                    "label": "Disabled",
+                    "value": "disabled",
+                  },
+                ],
+                "required": true,
+                "type": 21,
+              },
+              "description": "What should the bot do to message author?",
+              "label": "Action",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_options",
+                "max_values": 5,
+                "min_values": 0,
+                "options": [
+                  {
+                    "default": false,
+                    "description": "Forward the triggered message to the log channel",
+                    "label": "Forward Message",
+                    "value": "forward-message",
+                  },
+                  {
+                    "default": false,
+                    "description": "In the DM message, give an invite code to rejoin",
+                    "label": "Reinvite",
+                    "value": "reinvite",
+                  },
+                  {
+                    "default": false,
+                    "description": "Timeout users (for 1hr) to limit their activity on rejoin",
+                    "label": "Timeout Too",
+                    "value": "timeout-first",
+                  },
+                  {
+                    "default": true,
+                    "description": "Send a warning message in the #honeypot channel",
+                    "label": "Warning Embed",
+                    "value": "warning-msg",
+                  },
+                  {
+                    "default": true,
+                    "description": "Send a DM to the user that they triggered the honeypot",
+                    "label": "DM Member",
+                    "value": "dm",
+                  },
+                ],
+                "required": false,
+                "type": 22,
+              },
+              "label": "Options",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_experiments",
+                "max_values": 5,
+                "min_values": 0,
+                "options": [
+                  {
+                    "default": false,
+                    "description": "Only delete last 15min of messages (instead of 1hr)",
+                    "label": "💡 Only More Recent Delete",
+                    "value": "only-recent-delete",
+                  },
+                  {
+                    "default": false,
+                    "description": "Keep the honeypot channel active (every day)",
+                    "label": "Channel Warmer",
+                    "value": "channel-warmer",
+                  },
+                  {
+                    "default": false,
+                    "description": "Randomize the honeypot channel name (every day)",
+                    "label": "Random Channel Name",
+                    "value": "random-channel-name",
+                  },
+                  {
+                    "default": false,
+                    "description": "Randomise the honeypot channel name with random characters (every day)",
+                    "label": "Random Channel Name (Chaos)",
+                    "value": "random-channel-name-chaos",
+                  },
+                  {
+                    "default": false,
+                    "description": "Ability to create multiple honeypot channels - must submit modal and re-run /honeypot to set them",
+                    "label": "💡 Many Honeypots",
+                    "value": "many-honeypots",
+                  },
+                ],
+                "placeholder": "Select experiments to enable",
+                "required": false,
+                "type": 3,
+              },
+              "label": "Experiments",
+              "type": 18,
+            },
+          ],
+          "custom_id": "honeypot_config_modal:<hash>",
+          "title": "Honeypot",
+        },
+        "type": 9,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getGuildHasHoneypotHistory("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot shows the existing config in the modal 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "components": [
+            {
+              "component": {
+                "channel_types": [
+                  0,
+                  2,
+                ],
+                "custom_id": "honeypot_channel",
+                "default_values": [
+                  {
+                    "id": "<HONEYPOT>",
+                    "type": "channel",
+                  },
+                  {
+                    "id": "<HONEYPOT2>",
+                    "type": "channel",
+                  },
+                ],
+                "max_values": 10,
+                "min_values": 1,
+                "placeholder": "Select the honeypot channels",
+                "required": true,
+                "type": 8,
+              },
+              "description": "Any message sent in these channels will cause the author to be kicked/banned from server",
+              "label": "Honeypot Channels",
+              "type": 18,
+            },
+            {
+              "component": {
+                "channel_types": [
+                  0,
+                  11,
+                  12,
+                ],
+                "custom_id": "log_channel",
+                "default_values": [
+                  {
+                    "id": "<LOG>",
+                    "type": "channel",
+                  },
+                ],
+                "max_values": 1,
+                "min_values": 0,
+                "placeholder": "Select the log channel",
+                "required": false,
+                "type": 8,
+              },
+              "description": "The channel to log events (ie kicks/bans that the bot actioned)",
+              "label": "Log Channel",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_action",
+                "options": [
+                  {
+                    "default": false,
+                    "description": "Bans & unbans to delete last 1hr of messages",
+                    "label": "Softban (kick)",
+                    "value": "softban",
+                  },
+                  {
+                    "default": true,
+                    "description": "Permanently bans the user to also delete last 1hr of messages",
+                    "label": "Ban",
+                    "value": "ban",
+                  },
+                  {
+                    "default": false,
+                    "label": "Disabled",
+                    "value": "disabled",
+                  },
+                ],
+                "required": true,
+                "type": 21,
+              },
+              "description": "What should the bot do to message author?",
+              "label": "Action",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_options",
+                "max_values": 5,
+                "min_values": 0,
+                "options": [
+                  {
+                    "default": true,
+                    "description": "Forward the triggered message to the log channel",
+                    "label": "Forward Message",
+                    "value": "forward-message",
+                  },
+                  {
+                    "default": true,
+                    "description": "In the DM message, give an invite code to rejoin",
+                    "label": "Reinvite",
+                    "value": "reinvite",
+                  },
+                  {
+                    "default": false,
+                    "description": "Timeout users (for 1hr) to limit their activity on rejoin",
+                    "label": "Timeout Too",
+                    "value": "timeout-first",
+                  },
+                  {
+                    "default": true,
+                    "description": "Send a warning message in the #honeypot channel",
+                    "label": "Warning Embed",
+                    "value": "warning-msg",
+                  },
+                  {
+                    "default": true,
+                    "description": "Send a DM to the user that they triggered the honeypot",
+                    "label": "DM Member",
+                    "value": "dm",
+                  },
+                ],
+                "required": false,
+                "type": 22,
+              },
+              "label": "Options",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_experiments",
+                "max_values": 7,
+                "min_values": 0,
+                "options": [
+                  {
+                    "default": false,
+                    "description": "Only delete last 15min of messages (instead of 1hr)",
+                    "label": "💡 Only More Recent Delete",
+                    "value": "only-recent-delete",
+                  },
+                  {
+                    "default": false,
+                    "description": "Keep the honeypot channel active (every day)",
+                    "label": "Channel Warmer",
+                    "value": "channel-warmer",
+                  },
+                  {
+                    "default": false,
+                    "description": "Randomize the honeypot channel name (every day)",
+                    "label": "Random Channel Name",
+                    "value": "random-channel-name",
+                  },
+                  {
+                    "default": false,
+                    "description": "Randomise the honeypot channel name with random characters (every day)",
+                    "label": "Random Channel Name (Chaos)",
+                    "value": "random-channel-name-chaos",
+                  },
+                  {
+                    "default": true,
+                    "description": "Ability to create multiple honeypot channels - must submit modal and re-run /honeypot to set them",
+                    "label": "💡 Many Honeypots",
+                    "value": "many-honeypots",
+                  },
+                  {
+                    "default": false,
+                    "description": "Remake the honeypot channel (every day) - experiment may be removed & messages aren't preserved",
+                    "label": "⚙️ Recreate Channel",
+                    "value": "recreate-channel",
+                  },
+                  {
+                    "default": false,
+                    "description": "Search & delete leftover messages from moderated users 2min after moderation.",
+                    "label": "⚙️ Ensure Message Deletion (only use if issues)",
+                    "value": "ensure-msg-delete",
+                  },
+                ],
+                "placeholder": "Select experiments to enable",
+                "required": false,
+                "type": 3,
+              },
+              "label": "Experiments",
+              "type": 18,
+            },
+          ],
+          "custom_id": "honeypot_config_modal:<hash>",
+          "title": "Honeypot",
+        },
+        "type": 9,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getGuildHasHoneypotHistory("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot requires at least one honeypot channel 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "At least one honeypot channel is required! No changes have been made.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot reports permission problems 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"- You don’t have enough permissions to set the honeypot channel to <#<HONEYPOT>>. You need the following permissions in that channel: Send Messages, View Channel, Manage Messages, Manage Channels.
+- I don’t have enough permissions to set the honeypot channel to <#<HONEYPOT>>. I need the following permissions in that channel: View Channel, Send Messages.
+- You need the Ban Members permission to set the honeypot action to “softban”.
+- I need the Ban Members permission to set the honeypot action to “softban”.
+-# No settings have been changed."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot reports every experiment permission problem 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"- I need the Manage Channels permission in <#<HONEYPOT>> to enable the “Random Channel Name” experiment.
+- I need the Manage Channels permission in <#<HONEYPOT>> (and globally) to enable the “Channel Recreate” experiment.
+- I need the Manage Webhooks permission in <#<HONEYPOT>> to enable the “Channel Warmer” experiment.
+- I need the Read Message History permission in <#<HONEYPOT>> to enable the “Forward Message” option.
+- I need the Manage Messages and Read Message History permissions in <#<HONEYPOT>> (and other channels) to enable the “Ensure Message Delete” experiment.
+- I need the Create Invite permission in <#<HONEYPOT>> to enable the “Reinvite” option.
+- “Reinvite” requires the “DM Member” option to be enabled.
+- “Forward Message” and “Ensure Message Delete” options can’t work together so they are mutually exclusive.
+-# No settings have been changed."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot reports when there are too many invites for reinvite 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "max_age": 0,
+        "max_uses": 0,
+        "unique": false,
+      },
+      "reason": "Creating invite for reinvite experiment",
+      "request": "POST /channels/<HONEYPOT>/invites",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<NEW_MESSAGE_1>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"There are too many invites in your server to make one for <#<HONEYPOT>>. Please delete some existing invites and try again.
+-# No settings have been changed."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Error creating invite for reinvite experiment: DiscordAPIError[30016]: Discord API error",
+  ],
+}
+`;
+
+exports[`interaction-create /honeypot reports unexpected invite failures 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "max_age": 0,
+        "max_uses": 0,
+        "unique": false,
+      },
+      "reason": "Creating invite for reinvite experiment",
+      "request": "POST /channels/<HONEYPOT>/invites",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<NEW_MESSAGE_1>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"There was a problem fetching the invite code for the "Reinvite" experiment. Please check my permissions and try again.
+-# No settings have been changed."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Error fetching invite for reinvite experiment: HTTPError",
+  ],
+}
+`;
+
+exports[`interaction-create /honeypot reuses an existing webhook for the channel warmer 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+-# - Options: \`channel-warmer\`"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    "GET /channels/<HONEYPOT>/webhooks",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /webhooks/<WEBHOOK>/existing-token?wait=true",
+    },
+    "DELETE /webhooks/<WEBHOOK>/existing-token/messages/<NEW_WEBHOOK-MESSAGE_1>",
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":["channel-warmer"]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "setWebhook("<GUILD>", "<HONEYPOT>", "<WEBHOOK>", "existing-token", [])",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot reports failures from experiments enabled in the modal 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+-# - Options: \`channel-warmer\`, \`random-channel-name\`"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    "GET /channels/<HONEYPOT>/webhooks",
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /webhooks/<WEBHOOK>/existing-token?wait=true",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "There was a problem sending a message to the <#<HONEYPOT>> channel for the "Channel Warmer" experiment. Please check my permissions.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "name": "only-blank",
+      },
+      "reason": "Random channel name experiment",
+      "request": "PATCH /channels/<HONEYPOT>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "There was a problem updating the <#<HONEYPOT>> channel for the "Random Channel Name" experiment. Please check my permissions.",
+        "enforce_nonce": true,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":["channel-warmer","random-channel-name"]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "setWebhook("<GUILD>", "<HONEYPOT>", "<WEBHOOK>", "existing-token", [])",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot creates a new honeypot, warning message and log test message 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Honeypot is set up in <#<HONEYPOT>>! This current channel will log honeypot events.",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: <#<LOG>>
+-# - Action: **softban**
+"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":"<LOG>","action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <LOG>,<HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot edits the existing warning message 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<MSG_WARNING>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot recreates the warning message when editing fails 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot reports missing access to the honeypot channel and saves nothing 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"I don’t have access to the honeypot channel <#<HONEYPOT>>. Please make sure I have access to that channel and try again (both View Channel and Send Messages permissions).
+-# No settings have been changed."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Error creating/editing honeypot message (interaction handler): DiscordAPIError[50001]: Discord API error",
+  ],
+}
+`;
+
+exports[`interaction-create /honeypot cleans up the warning message when the log channel test fails 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Honeypot is set up in <#<HONEYPOT>>! This current channel will log honeypot events.",
+      },
+      "request": "POST /channels/<LOG>/messages",
+    },
+    "DELETE /channels/<HONEYPOT>/messages/<NEW_MESSAGE_1>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"I don't have access to the log channel <#<LOG>>. Please make sure I have access to that channel and try again (both View Channel and Send Messages permissions).
+-# No settings have been changed."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [
+    "log: Error sending test message to log channel (interaction handler): DiscordAPIError[50001]: Missing Access",
+  ],
+}
+`;
+
+exports[`interaction-create /honeypot enables reinvite and stores the invite code 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    {
+      "body": {
+        "max_age": 0,
+        "max_uses": 0,
+        "unique": false,
+      },
+      "reason": "Creating invite for reinvite experiment",
+      "request": "POST /channels/<HONEYPOT>/invites",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+-# - Options: \`reinvite\`"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "getHoneypotMessages("<GUILD>")",
+    "setHoneypotMessages("<GUILD>", {"warning_message":null,"dm_message":"Custom dm without reinvite\\n\\nYou can rejoin via {{reinvite:link}}","log_message":null})",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":["reinvite"]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<MSG_WARNING>"}])",
+    "setReinvite("<GUILD>", "invite-code")",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot disables reinvite and strips the dm section 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setReinvite("<GUILD>", false)",
+    "getHoneypotMessages("<GUILD>")",
+    "setHoneypotMessages("<GUILD>", {"warning_message":null,"dm_message":"Custom dm","log_message":null})",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<MSG_WARNING>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot deletes old warning messages when warning messages are disabled 1`] = `
+{
+  "api": [
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+-# - Options: \`no-warning-msg\`"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":["no-warning-msg"]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":null}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot sets up channel warmer webhooks and sends a warmer message 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+-# - Options: \`channel-warmer\`"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    "GET /channels/<HONEYPOT>/webhooks",
+    {
+      "body": {
+        "avatar": "<avatar>",
+        "name": "Honeypot",
+      },
+      "reason": "Webhook to send bot messages in the channel (channel warmer or log messages)",
+      "request": "POST /channels/<HONEYPOT>/webhooks",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "Keeping the honeypot channel active! <:honeypot:<honeypot-emoji>>",
+        "enforce_nonce": true,
+        "flags": 4096,
+        "nonce": "<nonce>",
+      },
+      "request": "POST /webhooks/<NEW_WEBHOOK_1>/webhook-token?wait=true",
+    },
+    "DELETE /webhooks/<NEW_WEBHOOK_1>/webhook-token/messages/<NEW_WEBHOOK-MESSAGE_1>",
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":["channel-warmer"]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "setWebhook("<GUILD>", "<HONEYPOT>", "<NEW_WEBHOOK_1>", "webhook-token", [])",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot renames the channel for the random-channel-name experiment 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+-# - Options: \`random-channel-name\`"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    {
+      "body": {
+        "name": "only-blank",
+      },
+      "reason": "Random channel name experiment",
+      "request": "PATCH /channels/<HONEYPOT>",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":["random-channel-name"]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot defers and edits the reply when setup is slow 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+    {
+      "body": {
+        "data": {},
+        "type": 5,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+"
+,
+      },
+      "request": "PATCH /webhooks/<APP>/interaction-token/messages/%40original",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot suggests the current channel when it is named honeypot but not selected 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT2>/messages",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"Honeypot config updated!
+-# - Channels: <#<HONEYPOT2>>
+-# - Log Channel: *(Not set)*
+-# - Action: **softban**
+"
+,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "content": "ℹ️ The channel you are currently in is named “honeypot” but it is not selected as a honeypot channel. You may want to select it or rename/remove the duplicate channel.",
+        "flags": 64,
+      },
+      "request": "POST /webhooks/<APP>/interaction-token?wait=true",
+    },
+  ],
+  "db": [
+    "getConfigWithChannels("<GUILD>")",
+    "getHoneypotMessages("<GUILD>")",
+    "getModeratedCount("<GUILD>", null)",
+    "setConfig({"guild_id":"<GUILD>","log_channel_id":null,"action":"softban","experiments":[]})",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT2>","msg_id":"<NEW_MESSAGE_1>"}])",
+    "getWebhooks("<GUILD>")",
+    "getWatchedChannelIds("<GUILD>")",
+  ],
+  "gateway": [
+    "<APP> WATCHED MESSAGE_CHANNELS SET <GUILD> <HONEYPOT2>",
+    "<APP> WATCHED CHANNELS SET <GUILD> <HONEYPOT2>",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages tells the user to set up the honeypot first 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "content": "The honeypot needs to be created before configuring its messages. Run </honeypot:<COMMAND_HONEYPOT>> to set it up.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getHoneypotMessages("<GUILD>")",
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages shows the current messages in the modal 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "components": [
+            {
+              "content": 
+"Set custom messages for the honeypot bot:
+-# - You can use the variables in your messages shown in template/default text - [see all](https://honeypot.riskymh.dev/docs/configuration#message-variables)
+-# - If you leave the textbox empty, then it'll reset to default
+-# - Make sure to keep the messages clear and informative!"
+,
+              "type": 10,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_warning",
+                "max_length": 1500,
+                "min_length": 14,
+                "required": false,
+                "style": 2,
+                "type": 4,
+                "value": "custom warning",
+              },
+              "description": "This is the message shown in the honeypot channel",
+              "label": "Honeypot Warning",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "honeypot_dm_message",
+                "max_length": 1000,
+                "min_length": 9,
+                "required": false,
+                "style": 2,
+                "type": 4,
+                "value": "custom dm",
+              },
+              "description": "This is the message sent to users via DM when they trigger the honeypot",
+              "label": "Honeypot DM Message",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "log_message",
+                "max_length": 500,
+                "min_length": 25,
+                "required": false,
+                "style": 2,
+                "type": 4,
+                "value": "custom log {{user:mention}}",
+              },
+              "description": "This is the message shown in the log channel",
+              "label": "Log Message",
+              "type": 18,
+            },
+            {
+              "component": {
+                "custom_id": "reset_messages",
+                "default": false,
+                "type": 23,
+              },
+              "description": "Nothing you changed here will persist. This will reset all messages to their default values.",
+              "label": "Reset All Messages",
+              "type": 18,
+            },
+          ],
+          "custom_id": "honeypot_messages_modal:<hash>",
+          "title": "Honeypot's Messages",
+        },
+        "type": 9,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getHoneypotMessages("<GUILD>")",
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages saves custom messages and updates the warning 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "content": "**Honeypot messages updated!**",
+              "type": 10,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:warning:#1",
+                "label": "Preview Warning",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": "Honeypot Warning Message",
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "components": [
+                {
+                  "content": "My warning: {{action}}",
+                  "id": 1,
+                  "type": 10,
+                },
+              ],
+              "type": 17,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:dm:#2",
+                "label": "Preview DM",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": "DM Message",
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "components": [
+                {
+                  "content": "My dm {{user:mention}}",
+                  "id": 2,
+                  "type": 10,
+                },
+              ],
+              "type": 17,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:log:#3",
+                "label": "Preview Log",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": "Log Message",
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "components": [
+                {
+                  "content": "My log {{user:mention}}",
+                  "id": 3,
+                  "type": 10,
+                },
+              ],
+              "type": 17,
+            },
+          ],
+          "flags": 32768,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": "My warning: a softban",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+    "setHoneypotMessages("<GUILD>", {"dm_message":"My dm {{user:mention}}","warning_message":"My warning: {{action}}","log_message":"My log {{user:mention}}"})",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages resets messages with the checkbox 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "content": "**Honeypot messages updated!**",
+              "type": 10,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:warning",
+                "label": "Preview Warning",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": 
+"Honeypot Warning Message
+-# *(Using default)*"
+,
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:dm",
+                "label": "Preview DM",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": 
+"DM Message
+-# *(Using default)*"
+,
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:log",
+                "label": "Preview Log",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": 
+"Log Message
+-# *(Using default)*"
+,
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+          ],
+          "flags": 32768,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": 
+"## DO NOT SEND MESSAGES IN THIS CHANNEL
+
+This channel is used to catch spam bots. Any messages sent here will result in **a softban**."
+,
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+    "setHoneypotMessages("<GUILD>", {"dm_message":null,"warning_message":null,"log_message":null})",
+    "getModeratedCount("<GUILD>", null)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages rejects messages with disallowed words 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"One or more of your messages contain words that are not allowed on Discord. Please remove any inappropriate language and try again.
+-# No changes have been saved."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages requires the log message to mention the user 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"The log message must contain the variable \`{{user:mention}}\` to show the user that triggered the honeypot. Please include that variable in your log message and try again.
+-# No changes have been saved."
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create /honeypot-messages warns when the warning message cannot be updated 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "content": "**Honeypot messages updated!**",
+              "type": 10,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:warning:#1",
+                "label": "Preview Warning",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": "Honeypot Warning Message",
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "components": [
+                {
+                  "content": "new warning",
+                  "id": 1,
+                  "type": 10,
+                },
+              ],
+              "type": 17,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:dm",
+                "label": "Preview DM",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": 
+"DM Message
+-# *(Using default)*"
+,
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+            {
+              "accessory": {
+                "custom_id": "preview_message:log",
+                "label": "Preview Log",
+                "style": 2,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": 
+"Log Message
+-# *(Using default)*"
+,
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+          ],
+          "flags": 32768,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": "new warning",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "PATCH /channels/<HONEYPOT>/messages/<MSG_WARNING>",
+    },
+    {
+      "body": {
+        "allowed_mentions": {},
+        "components": [
+          {
+            "components": [
+              {
+                "accessory": {
+                  "media": {
+                    "url": "https://honeypot.riskymh.dev/honeypot.png",
+                  },
+                  "type": 11,
+                },
+                "components": [
+                  {
+                    "content": "new warning",
+                    "type": 10,
+                  },
+                ],
+                "type": 9,
+              },
+              {
+                "components": [
+                  {
+                    "custom_id": "moderated_count_button",
+                    "emoji": {
+                      "name": "🍯",
+                    },
+                    "label": "Kicks: 0",
+                    "style": 2,
+                    "type": 2,
+                  },
+                ],
+                "type": 1,
+              },
+            ],
+            "type": 17,
+          },
+        ],
+        "flags": 32768,
+      },
+      "request": "POST /channels/<HONEYPOT>/messages",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+    "setHoneypotMessages("<GUILD>", {"dm_message":null,"warning_message":"new warning","log_message":null})",
+    "getModeratedCount("<GUILD>", null)",
+    "setHoneypotChannels("<GUILD>", [{"channel_id":"<HONEYPOT>","msg_id":"<NEW_MESSAGE_1>"}])",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create stats shows server stats for /stats in a guild 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "components": [
+                {
+                  "content": "## What is a Honeypot?",
+                  "type": 10,
+                },
+                {
+                  "content": "A **honeypot** is a channel used to detect unwanted activity.",
+                  "type": 10,
+                },
+                {
+                  "content": "Honeypot watches a channel that is visible to members but not intended for normal use. Spam bots and compromised accounts may send messages to it while scanning or posting across a server.",
+                  "type": 10,
+                },
+                {
+                  "content": "When a message is sent to the honeypot channel, Honeypot can automatically remove the user by banning or kicking them.",
+                  "type": 10,
+                },
+                {
+                  "components": [
+                    {
+                      "emoji": {
+                        "id": "<honeypot-emoji>",
+                        "name": "honeypot",
+                      },
+                      "label": "Invite Bot",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://discord.com/oauth2/authorize?client_id=<client>",
+                    },
+                    {
+                      "label": "Documentation",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://honeypot.riskymh.dev/docs",
+                    },
+                    {
+                      "label": "honeypot.riskymh.dev",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://honeypot.riskymh.dev",
+                    },
+                  ],
+                  "type": 1,
+                },
+              ],
+              "type": 17,
+            },
+            {
+              "components": [
+                {
+                  "accessory": {
+                    "media": {
+                      "url": "https://honeypot.riskymh.dev/honeypot.png",
+                    },
+                    "type": 11,
+                  },
+                  "components": [
+                    {
+                      "content": "## Honeypot Statistics",
+                      "type": 10,
+                    },
+                    {
+                      "content": 
+"**Server Stats:**
+Total moderated in this server: \`3\`
+-# - <#<HONEYPOT>>: \`2\`
+-# - *Removed honeypots*: \`1\`
+Moderated in last 7 days: \`3\`"
+,
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+                {
+                  "content": 
+"**Global Stats:**
+Total servers: \`2\`
+Total moderations: \`4\`"
+,
+                  "type": 10,
+                },
+                {
+                  "accessory": {
+                    "label": "Live Stats",
+                    "style": 5,
+                    "type": 2,
+                    "url": "https://honeypot.riskymh.dev/#stats",
+                  },
+                  "components": [
+                    {
+                      "content": 
+"-# I wonder when this counter will stop increasing...
+-# There is, unfortunately, no shortage of spam."
+,
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+              ],
+              "type": 17,
+            },
+          ],
+          "flags": 32768,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getStats()",
+    "getGuildStats("<GUILD>")",
+    "getChannels("<GUILD>")",
+    "getRecentGuildModerationCount("<GUILD>", 7)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create stats shows user stats for /stats in a DM 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "components": [
+                {
+                  "content": "## What is a Honeypot?",
+                  "type": 10,
+                },
+                {
+                  "content": "A **honeypot** is a channel used to detect unwanted activity.",
+                  "type": 10,
+                },
+                {
+                  "content": "Honeypot watches a channel that is visible to members but not intended for normal use. Spam bots and compromised accounts may send messages to it while scanning or posting across a server.",
+                  "type": 10,
+                },
+                {
+                  "content": "When a message is sent to the honeypot channel, Honeypot can automatically remove the user by banning or kicking them.",
+                  "type": 10,
+                },
+                {
+                  "components": [
+                    {
+                      "emoji": {
+                        "id": "<honeypot-emoji>",
+                        "name": "honeypot",
+                      },
+                      "label": "Invite Bot",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://discord.com/oauth2/authorize?client_id=<client>",
+                    },
+                    {
+                      "label": "Documentation",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://honeypot.riskymh.dev/docs",
+                    },
+                    {
+                      "label": "honeypot.riskymh.dev",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://honeypot.riskymh.dev",
+                    },
+                  ],
+                  "type": 1,
+                },
+              ],
+              "type": 17,
+            },
+            {
+              "components": [
+                {
+                  "accessory": {
+                    "media": {
+                      "url": "https://honeypot.riskymh.dev/honeypot.png",
+                    },
+                    "type": 11,
+                  },
+                  "components": [
+                    {
+                      "content": "## Honeypot Statistics",
+                      "type": 10,
+                    },
+                    {
+                      "content": 
+"**User Stats:**
+Times you've been #honeypot'd: \`1\`"
+,
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+                {
+                  "content": 
+"**Global Stats:**
+Total servers: \`1\`
+Total moderations: \`1\`"
+,
+                  "type": 10,
+                },
+                {
+                  "accessory": {
+                    "label": "Live Stats",
+                    "style": 5,
+                    "type": 2,
+                    "url": "https://honeypot.riskymh.dev/#stats",
+                  },
+                  "components": [
+                    {
+                      "content": 
+"-# I wonder when this counter will stop increasing...
+-# There is, unfortunately, no shortage of spam."
+,
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+              ],
+              "type": 17,
+            },
+          ],
+          "flags": 32768,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getStats()",
+    "getUserModeratedCount("<ADMIN>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create stats shows ephemeral stats from the moderated count button 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "components": [
+                {
+                  "content": "## What is a Honeypot?",
+                  "type": 10,
+                },
+                {
+                  "content": "A **honeypot** is a channel used to detect unwanted activity.",
+                  "type": 10,
+                },
+                {
+                  "content": "Honeypot watches a channel that is visible to members but not intended for normal use. Spam bots and compromised accounts may send messages to it while scanning or posting across a server.",
+                  "type": 10,
+                },
+                {
+                  "content": "When a message is sent to the honeypot channel, Honeypot can automatically remove the user by banning or kicking them.",
+                  "type": 10,
+                },
+                {
+                  "components": [
+                    {
+                      "emoji": {
+                        "id": "<honeypot-emoji>",
+                        "name": "honeypot",
+                      },
+                      "label": "Invite Bot",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://discord.com/oauth2/authorize?client_id=<client>",
+                    },
+                    {
+                      "label": "Documentation",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://honeypot.riskymh.dev/docs",
+                    },
+                    {
+                      "label": "honeypot.riskymh.dev",
+                      "style": 5,
+                      "type": 2,
+                      "url": "https://honeypot.riskymh.dev",
+                    },
+                  ],
+                  "type": 1,
+                },
+              ],
+              "type": 17,
+            },
+            {
+              "components": [
+                {
+                  "accessory": {
+                    "media": {
+                      "url": "https://honeypot.riskymh.dev/honeypot.png",
+                    },
+                    "type": 11,
+                  },
+                  "components": [
+                    {
+                      "content": "## Honeypot Statistics",
+                      "type": 10,
+                    },
+                    {
+                      "content": 
+"**Server Stats:**
+Total moderated in this server: \`1\`
+-# - <#<HONEYPOT>>: \`1\`
+Moderated in last 7 days: \`1\`"
+,
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+                {
+                  "content": 
+"**Global Stats:**
+Total servers: \`1\`
+Total moderations: \`1\`"
+,
+                  "type": 10,
+                },
+                {
+                  "accessory": {
+                    "label": "Live Stats",
+                    "style": 5,
+                    "type": 2,
+                    "url": "https://honeypot.riskymh.dev/#stats",
+                  },
+                  "components": [
+                    {
+                      "content": 
+"-# I wonder when this counter will stop increasing...
+-# There is, unfortunately, no shortage of spam."
+,
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+              ],
+              "type": 17,
+            },
+          ],
+          "flags": 32832,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getStats()",
+    "getGuildStats("<GUILD>")",
+    "getChannels("<GUILD>")",
+    "getRecentGuildModerationCount("<GUILD>", 7)",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create intro message requires manage messages to delete the intro 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "You need the Manage Messages permission to delete this message.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create intro message deletes the intro message and clears its cache entry 1`] = `
+{
+  "api": [
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_INTRO>",
+    {
+      "body": {
+        "type": 6,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+  "redis": [
+    "SADD "delete_message" "<HONEYPOT>:<MSG_INTRO>"",
+    "SREM "delete_message" "<HONEYPOT>:<MSG_INTRO>"",
+  ],
+}
+`;
+
+exports[`interaction-create unban button requires the user to have ban members 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "You need the Ban Members permission to unban this user.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create unban button requires the bot to have ban members 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "I need the Ban Members permission to unban this user.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create unban button rejects expired unban buttons 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "This unban button has expired because it's been more than 24 hours since the user was banned. Please use the regular bans tab in member settings.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create unban button reports when the user is not banned 1`] = `
+{
+  "api": [
+    {
+      "reason": "Unbanned by @user_admin using the unban button in the honeypot log message",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "This user is not currently banned.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create unban button reports unexpected unban failures 1`] = `
+{
+  "api": [
+    {
+      "reason": "Unbanned by @user_admin using the unban button in the honeypot log message",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "There was a problem unbanning the user. Please check my permissions and try again.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [
+    "log: Error unbanning user: HTTPError",
+  ],
+}
+`;
+
+exports[`interaction-create unban button unbans the user 1`] = `
+{
+  "api": [
+    {
+      "reason": "Unbanned by @user_admin using the unban button in the honeypot log message",
+      "request": "DELETE /guilds/<GUILD>/bans/<USER>",
+    },
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "User <@<USER>> has been unbanned by <@<ADMIN>>!",
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create troubleshoot button requires ban members to troubleshoot 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "You need the Ban Members permission see the troubleshooting information.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create troubleshoot button shows the role comparison 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>/roles",
+    "GET /guilds/<GUILD>/members/<USER>",
+    "GET /guilds/<GUILD>/members/<APP>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"## Troubleshooting Ban Permissions
+Checking whether <@<APP>> has the correct permissions to ban <@<USER>> in this server.
+
+**Permissions:**
+-# - Bot has Ban Members: **Yes**
+-# - User doesn't have Admin: **Yes**
+
+**Roles:** (in order of position, highest first)
+-# - <@&<ROLE_ADMIN>>  **[bot]**
+-# - <@&<ROLE_MEMBER>>  **[user]**
+
+"
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create troubleshoot button handles unavailable role and member data 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>/roles",
+    "GET /guilds/<GUILD>/members/<USER>",
+    "GET /guilds/<GUILD>/members/<APP>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"## Troubleshooting Ban Permissions
+Checking whether <@<APP>> has the correct permissions to ban <@<USER>> in this server.
+
+**Permissions:**
+-# - Bot has Ban Members: **No**
+-# - User doesn't have Admin: **Yes**
+
+**Roles:** (in order of position, highest first)
+-# *(none)*
+
+"
+,
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create message previews previews the warning message 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "components": [
+                {
+                  "accessory": {
+                    "media": {
+                      "url": "https://honeypot.riskymh.dev/honeypot.png",
+                    },
+                    "type": 11,
+                  },
+                  "components": [
+                    {
+                      "content": "custom warning text",
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+                {
+                  "components": [
+                    {
+                      "custom_id": "moderated_count_button",
+                      "emoji": {
+                        "name": "🍯",
+                      },
+                      "label": "Kicks: 0",
+                      "style": 2,
+                      "type": 2,
+                    },
+                  ],
+                  "type": 1,
+                },
+              ],
+              "type": 17,
+            },
+          ],
+          "flags": 32832,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create message previews previews the DM message 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>",
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "components": [
+            {
+              "accent_color": 16766720,
+              "components": [
+                {
+                  "accessory": {
+                    "media": {
+                      "url": "https://honeypot.riskymh.dev/honeypot.png",
+                    },
+                    "type": 11,
+                  },
+                  "components": [
+                    {
+                      "content": 
+"## Honeypot Triggered
+Hey <@<ADMIN>>, you have been **kicked** from **[Test Guild](https://discord.com/servers/<GUILD>)** for sending a message in the [honeypot](https://discord.com/channels/<GUILD>/<HONEYPOT>/<MSG_WARNING>) channel.
+
+This may have happened if someone gained access to your account through malware, stolen sessions or leaked passwords. Please [recover your account](https://honeypot.riskymh.dev/blog/discord-account-hacked-recovery), scan your device and reinstall your OS if needed."
+,
+                      "type": 10,
+                    },
+                    {
+                      "content": "You can rejoin via https://discord.gg/invite123",
+                      "type": 10,
+                    },
+                  ],
+                  "type": 9,
+                },
+                {
+                  "content": "-# Automated message sent on behalf of **Test Guild**. Replies are not monitored.",
+                  "type": 10,
+                },
+              ],
+              "type": 17,
+            },
+          ],
+          "flags": 32832,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+    "getReinvite("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create message previews previews the log message 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": 
+"<@<ADMIN>> was kicked for triggering the honeypot in <#<HONEYPOT>>
+-# User ID: \`<ADMIN>\` • Created: <t:1767268795:R> • Joined: *unknown join date?*"
+,
+          "flags": 68,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create message previews rejects unknown preview types 1`] = `
+{
+  "api": [
+    {
+      "body": {
+        "data": {
+          "allowed_mentions": {},
+          "content": "Unknown message type for preview.",
+          "flags": 64,
+        },
+        "type": 4,
+      },
+      "request": "POST /interactions/<INTERACTION2>/interaction-token/callback",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+    "getChannels("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`interaction-create misc ignores unknown interactions 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;

@@ -1,0 +1,115 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`ensure-msg-delete cron does nothing with an empty queue 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`ensure-msg-delete cron keeps entries that are too young 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`ensure-msg-delete cron drops entries older than a day 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;
+
+exports[`ensure-msg-delete cron skips guilds without the experiment 1`] = `
+{
+  "api": [],
+  "db": [
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [],
+}
+`;
+
+exports[`ensure-msg-delete cron deletes matching messages and filters ignored or newer ones 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>/messages/search?author_id=<USER>&min_id=<snowflake:-12m>&max_id=<snowflake:-2m>&offset=0&limit=25&include_nsfw=true",
+    {
+      "body": {
+        "messages": [
+          "<OLD_MSG_1>",
+          "<OLD_MSG_2>",
+        ],
+      },
+      "reason": "Ensure message delete experiment",
+      "request": "POST /channels/<HONEYPOT>/messages/bulk-delete",
+    },
+    "DELETE /channels/<HONEYPOT2>/messages/<OLD_MSG_3>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [
+    "log: [ensure-msg-delete] Force deleted 3 messages (1 guilds)",
+  ],
+}
+`;
+
+exports[`ensure-msg-delete cron pages through search results 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>/messages/search?author_id=<USER>&min_id=<snowflake:-12m>&max_id=<snowflake:-2m>&offset=0&limit=25&include_nsfw=true",
+    "GET /guilds/<GUILD>/messages/search?author_id=<USER>&min_id=<snowflake:-12m>&max_id=<snowflake:-2m>&offset=25&limit=25&include_nsfw=true",
+    {
+      "body": {
+        "messages": [
+          "<snowflake:-2m5s#1>",
+          "<snowflake:-2m5s#2>",
+        ],
+      },
+      "reason": "Ensure message delete experiment",
+      "request": "POST /channels/<HONEYPOT>/messages/bulk-delete",
+    },
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [
+    "log: [ensure-msg-delete] Force deleted 2 messages (1 guilds)",
+  ],
+}
+`;
+
+exports[`ensure-msg-delete cron stops searching when the search is not permitted 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>/messages/search?author_id=<USER>&min_id=<snowflake:-12m>&max_id=<snowflake:-2m>&offset=0&limit=25&include_nsfw=true",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [
+    "log: [ensure-msg-delete] Missing perms to search guild, skipping... DiscordAPIError[50001]: Discord API error",
+  ],
+}
+`;
+
+exports[`ensure-msg-delete cron logs deletion failures without throwing 1`] = `
+{
+  "api": [
+    "GET /guilds/<GUILD>/messages/search?author_id=<USER>&min_id=<snowflake:-12m>&max_id=<snowflake:-2m>&offset=0&limit=25&include_nsfw=true",
+    "DELETE /channels/<HONEYPOT>/messages/<snowflake:-2m5s#1>",
+  ],
+  "db": [
+    "getConfig("<GUILD>")",
+  ],
+  "logs": [
+    "log: [ensure-msg-delete] Message already deleted: DiscordAPIError[10008]: Discord API error",
+    "log: [ensure-msg-delete] Force deleted 0/1 messages (1 guilds)",
+  ],
+}
+`;

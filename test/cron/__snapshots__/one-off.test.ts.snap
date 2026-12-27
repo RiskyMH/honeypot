@@ -1,0 +1,37 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`one-off cron deletes cached messages after the delay 1`] = `
+{
+  "api": [
+    "DELETE /channels/<HONEYPOT>/messages/<MSG_INTRO>",
+    "DELETE /channels/<LOG>/messages/<MSG_WARNING>",
+  ],
+  "db": [],
+  "logs": [],
+  "redis": [
+    "SADD "delete_message" "<HONEYPOT>:<MSG_INTRO>" "<LOG>:<MSG_WARNING>"",
+    "SMEMBERS "delete_message"",
+    "SREM "delete_message" "<HONEYPOT>:<MSG_INTRO>"",
+    "SREM "delete_message" "<LOG>:<MSG_WARNING>"",
+  ],
+}
+`;
+
+exports[`one-off cron does nothing with an empty cache 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+  "redis": [
+    "SMEMBERS "delete_message"",
+  ],
+}
+`;
+
+exports[`one-off cron does nothing without redis 1`] = `
+{
+  "api": [],
+  "db": [],
+  "logs": [],
+}
+`;

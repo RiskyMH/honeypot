@@ -7,6 +7,7 @@
   "scripts": {
     "start": "bun src/bot.ts",
     "dev": "bun --watch src/bot.ts",
+    "test": "bun test --parallel",
     "build:standalone": "bun build src/bot.ts --outfile dist/bot --minify --target=bun --bytecode --production --compile --format=esm --sourcemap --trim --define=process.env.HAS_PROXY_WS:undefined",
     "docker:build": "docker compose build",
     "docker:deploy": "docker stack ls --format '{{.Name}}' | grep -q '^honeypot$' && { echo 'Error: Stack exists'; false; } || { docker compose pull && docker compose up -d; }",

@@ -249,6 +249,7 @@ class SelfImposedRateLimiter {
     }
 
     tryAcquire(): boolean {
+        if (process.env.DISABLE_SELF_IMPOSED_RATELIMITS === "1") return true;
         const now = Date.now();
         let allowed = true;
         for (const tier of this.tiers) {
