@@ -834,6 +834,7 @@ const handler: EventHandler<GatewayDispatchEvents.InteractionCreate> = {
             // dm command to show stats or button to show guild stats
             else if (
                 (interaction.type === InteractionType.MessageComponent && interaction.data.custom_id === "moderated_count_button") ||
+                (interaction.type === InteractionType.MessageComponent && interaction.data.custom_id === "view_stats_button") ||
                 (interaction.type === InteractionType.ApplicationCommand && interaction.data.name === "stats")
             ) {
                 let serverStatMsg = null as string | null;

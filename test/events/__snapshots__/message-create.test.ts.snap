@@ -116,6 +116,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -265,6 +287,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Bans: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -454,6 +498,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -597,6 +663,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -726,6 +814,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 0",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -878,6 +988,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -1012,6 +1144,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 0",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -1151,6 +1305,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -1292,6 +1468,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -1383,6 +1581,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -1620,6 +1840,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -1757,6 +1999,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -1908,6 +2172,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -2069,6 +2355,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -2175,6 +2483,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -2263,6 +2593,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 2",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -2411,6 +2763,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -2558,6 +2932,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -2711,6 +3107,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -2816,6 +3234,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -2944,6 +3384,28 @@ exports[`message-create renders custom warning, DM and log messages 1`] = `
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -3082,6 +3544,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,
@@ -3225,6 +3709,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "style": 2,
                     "type": 2,
                   },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
+                  },
                 ],
                 "type": 1,
               },
@@ -3363,6 +3869,28 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                     "label": "Kicks: 1",
                     "style": 2,
                     "type": 2,
+                  },
+                  {
+                    "groups": [
+                      {
+                        "components": [
+                          {
+                            "custom_id": "view_stats_button",
+                            "description": "For this server & globally",
+                            "label": "View Stats",
+                            "style": 1,
+                            "type": 26,
+                          },
+                          {
+                            "label": "Learn More",
+                            "style": 3,
+                            "type": 26,
+                            "url": "https://honeypot.riskymh.dev",
+                          },
+                        ],
+                      },
+                    ],
+                    "type": 25,
                   },
                 ],
                 "type": 1,

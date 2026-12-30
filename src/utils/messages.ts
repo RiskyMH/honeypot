@@ -1,4 +1,4 @@
-import { type RESTPostAPIChannelMessageJSONBody, MessageFlags, ComponentType, ButtonStyle, type APIUser, type APIComponentInContainer, type PartialAPIMessageInteractionGuildMember, type APIThumbnailComponent } from "discord-api-types/v10";
+import { type RESTPostAPIChannelMessageJSONBody, MessageFlags, ComponentType, ButtonStyle, type APIUser, type APIComponentInContainer, type PartialAPIMessageInteractionGuildMember, type APIThumbnailComponent, MenuActionItemStyle } from "discord-api-types/v10";
 import type { HoneypotConfig } from "./db";
 import { getDiscordDate, getDiscordDateMention } from "./tools";
 import { CUSTOM_EMOJI_ID } from "./constants";
@@ -54,6 +54,26 @@ export function honeypotWarningMessage(
                 custom_id: "moderated_count_button",
                 // disabled: true,
                 emoji: { name: "🍯" }
+              },
+              {
+                type: ComponentType.OverflowMenu,
+                groups: [{
+                  components: [
+                    {
+                      type: ComponentType.MenuActionItem,
+                      label: "View Stats",
+                      description: "For this server & globally",
+                      style: MenuActionItemStyle.Default,
+                      custom_id: "view_stats_button",
+                    },
+                    {
+                      type: ComponentType.MenuActionItem,
+                      label: "Learn More",
+                      style: MenuActionItemStyle.Link,
+                      url: "https://honeypot.riskymh.dev"
+                    },
+                  ]
+                }]
               }
             ]
           }
