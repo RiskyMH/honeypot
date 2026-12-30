@@ -1,7 +1,7 @@
 import { type RESTPostAPIChannelMessageJSONBody, MessageFlags, ComponentType, ButtonStyle, type APIUser, type APIComponentInContainer, type PartialAPIMessageInteractionGuildMember, type APIThumbnailComponent, MenuActionItemStyle } from "discord-api-types/v10";
 import type { HoneypotConfig } from "./db";
 import { getDiscordDate, getDiscordDateMention } from "./tools";
-import { CUSTOM_EMOJI_ID } from "./constants";
+import { CUSTOM_EMOJI_ID, getStatStageCustomEmojiId } from "./constants";
 
 const honeypotThumbnail: APIThumbnailComponent = {
   type: ComponentType.Thumbnail,
@@ -53,7 +53,7 @@ export function honeypotWarningMessage(
                 label: `${labelText}: ${moderatedCount.toLocaleString()}`,
                 custom_id: "moderated_count_button",
                 // disabled: true,
-                emoji: { name: "🍯" }
+                emoji: { name: "flower", id: getStatStageCustomEmojiId(moderatedCount) }
               },
               {
                 type: ComponentType.OverflowMenu,

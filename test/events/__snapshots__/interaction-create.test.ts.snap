@@ -491,7 +491,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -599,7 +600,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -707,7 +709,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -826,7 +829,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -969,7 +973,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1082,7 +1087,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1188,7 +1194,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1257,7 +1264,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1363,7 +1371,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1461,7 +1470,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1567,7 +1577,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1685,7 +1696,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1830,7 +1842,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1957,7 +1970,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -2070,7 +2084,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -2180,7 +2195,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -2491,7 +2507,8 @@ exports[`interaction-create /honeypot-messages saves custom messages and updates
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -2645,7 +2662,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -2856,7 +2874,8 @@ exports[`interaction-create /honeypot-messages warns when the warning message ca
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -2921,7 +2940,8 @@ exports[`interaction-create /honeypot-messages warns when the warning message ca
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -3650,7 +3670,8 @@ exports[`interaction-create message previews previews the warning message 1`] = 
                     {
                       "custom_id": "moderated_count_button",
                       "emoji": {
-                        "name": "🍯",
+                        "id": "<id>",
+                        "name": "flower",
                       },
                       "label": "Kicks: 0",
                       "style": 2,

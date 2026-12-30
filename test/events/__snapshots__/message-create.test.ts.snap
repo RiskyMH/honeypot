@@ -110,7 +110,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -282,7 +283,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Bans: 1",
                     "style": 2,
@@ -492,7 +494,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -657,7 +660,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -809,7 +813,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -982,7 +987,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1139,7 +1145,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1300,7 +1307,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -1462,7 +1470,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 0",
                     "style": 2,
@@ -1576,7 +1585,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -1834,7 +1844,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -1994,7 +2005,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -2167,7 +2179,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -2349,7 +2362,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -2477,7 +2491,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -2588,7 +2603,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 2",
                     "style": 2,
@@ -2757,7 +2773,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -2927,7 +2944,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -3101,7 +3119,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -3229,7 +3248,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -3379,7 +3399,8 @@ exports[`message-create renders custom warning, DM and log messages 1`] = `
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -3539,7 +3560,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -3703,7 +3725,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
@@ -3864,7 +3887,8 @@ This channel is used to catch spam bots. Any messages sent here will result in *
                   {
                     "custom_id": "moderated_count_button",
                     "emoji": {
-                      "name": "🍯",
+                      "id": "<id>",
+                      "name": "flower",
                     },
                     "label": "Kicks: 1",
                     "style": 2,
